@@ -1,0 +1,9 @@
+.base-margin {
+    margin: 2rem;
+}
+
+@media screen and (min-width: 750px) {
+.base-margin {
+    margin: 3rem;
+}
+}

@@ -33,6 +33,12 @@
     {% endif %}
 
     {{ content_for_header }}
+
+
+        {% render 'variables-css' %}
+        <style>
+      {%- render 'critical.css' -%}
+    </style>
   </head>
 
   <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">

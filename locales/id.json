@@ -16,47 +16,6 @@
       "comment": "Komentar",
       "post_success": "Terima kasih sudah menghubungi kami. Kami akan segera menghubungi Anda.",
       "error_heading": "Mohon sesuaikan:"
-    },
-    "unit_price": {
-      "per_item_html": {
-        "one": "{{price}} per {{count}} item",
-        "other": "{{price}} per {{count}} item"
-      },
-      "per_unit_html": {
-        "one": "{{price}}/{{count}}{{unit}}",
-        "other": "{{price}}/{{count}}{{unit}}"
-      },
-      "per_unit_accessibility": {
-        "single": "{{price}} per {{unit}}",
-        "one": "{{price}} per {{count}}{{unit}}",
-        "other": "{{price}} per {{count}}{{unit}}"
-      },
-      "unit": {
-        "mg": "mg",
-        "g": "g",
-        "kg": "kg",
-        "ml": "ml",
-        "cl": "cl",
-        "l": "L",
-        "m3": "m³",
-        "mm": "mm",
-        "cm": "cm",
-        "m": "m",
-        "m2": "m²",
-        "oz": "oz",
-        "lb": "lb",
-        "floz": "fl oz",
-        "pt": "pt",
-        "qt": "kuart",
-        "gal": "gal",
-        "in": "in",
-        "ft": "kaki",
-        "yd": "yd",
-        "ft2": "kaki²",
-        "item": "item"
-      },
-      "per_item_single_html": "{{price}} setiap item",
-      "per_unit_single_html": "{{price}}/{{unit}}"
     }
   },
   "accessibility": {
@@ -78,7 +37,7 @@
     "slideshow_next": "Slide berikutnya",
     "slideshow_previous": "Slide sebelumnya",
     "filters": "Filter",
-    "account": "Buka dropdown akun",
+    "account": "Buka menu akun",
     "cart": "Keranjang",
     "cart_count": "Total item di keranjang",
     "filter_count": {
@@ -92,12 +51,17 @@
     "loading_product_recommendations": "Memuat rekomendasi produk",
     "discount": "Pakai kode diskon",
     "discount_applied": "Kode diskon yang dipakai: {{ code }}",
-    "open_cart_drawer": "Buka isi keranjang",
+    "open_cart_drawer": "Buka troli",
     "inventory_status": "Status Inventaris",
     "pause_video": "Jeda video",
     "find_country": "Temukan negara",
     "localization_region_and_language": "Buka selektor wilayah dan bahasa",
-    "open_search_modal": "Buka modal pencarian"
+    "open_search_modal": "Buka pencarian",
+    "decrease_quantity": "Kurangi jumlah",
+    "increase_quantity": "Tambah jumlah",
+    "quantity": "Jumlah",
+    "rating": "Peringkat produk ini adalah {{ rating }} dari 5",
+    "nested_product": "{{ product_title }} untuk {{ parent_title }}"
   },
   "actions": {
     "add_to_cart": "Tambahkan ke keranjang",
@@ -213,7 +177,7 @@
     "no_products_found": "Tidak ada produk yang ditemukan.",
     "use_fewer_filters_html": "Coba kurangi filter, atau <a class=\"{{ class }}\" href=\"{{ link }}\">hapus semua filter</a>.",
     "filters": "Filter",
-    "price_filter_html": "Harga tertinggi adalah {{ price }}",
+    "price_filter_html": "Harga tertingginya adalah {{ price }}",
     "blog_details_separator": "|",
     "read_more": "Baca selengkapnya...",
     "discount_code": "Kode diskon",

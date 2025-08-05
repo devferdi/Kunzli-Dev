@@ -1,4 +1,4 @@
-{% doc %}
+{%- doc -%}
   Renders a header drawer menu triggered by the top details element.
 
   @param {object} linklist - The linklist to render
@@ -9,7 +9,7 @@
 
   @example
   {% render 'header-drawer', linklist: section.settings.menu, class: 'header-drawer--mobile' %}
-{% enddoc %}
+{%- enddoc -%}
 
 {% liquid
   assign max_featured_items = 4
@@ -25,6 +25,7 @@
 <script
   src="{{ 'header-drawer.js' | asset_url }}"
   type="module"
+  fetchpriority="low"
 ></script>
 
 <header-drawer
@@ -118,8 +119,10 @@
                       {% liquid
                         assign render_link_image = false
                         if block.settings.menu_style == 'collection_images'
+                          assign catalog_links = link.links | where: 'type', 'catalog_link'
+                          assign collection_list_links = link.links | where: 'type', 'collections_link'
                           assign collection_links = link.links | where: 'type', 'collection_link'
-                          if collection_links.size == link.links.size
+                          if catalog_links.size > 0 or collection_list_links.size > 0 or collection_links.size > 0
                             assign render_link_image = true
                           endif
                         endif
@@ -143,11 +146,7 @@
                               {% endif %}
                             >
                               {% if render_link_image %}
-                                {{
-                                  childlink.object.featured_image
-                                  | image_url: width: 1024
-                                  | image_tag: loading: 'lazy', class: 'menu-drawer__link-image', sizes: 'auto'
-                                }}
+                                {% render 'link-featured-image', link: childlink, class: 'menu-drawer__link-image', sizes: 'auto, 400px' %}
                               {% endif %}
                               <span class="menu-drawer__menu-item-text">{{ childlink.title | escape }}</span>
                             </a>
@@ -173,8 +172,10 @@
                   {% liquid
                     assign render_link_image = false
                     if block.settings.menu_style == 'collection_images'
+                      assign catalog_links = link.links | where: 'type', 'catalog_link'
+                      assign collection_list_links = link.links | where: 'type', 'collections_link'
                       assign collection_links = link.links | where: 'type', 'collection_link'
-                      if collection_links.size == link.links.size
+                      if catalog_links.size > 0 or collection_list_links.size > 0 or collection_links.size > 0
                         assign render_link_image = true
                       endif
                     endif
@@ -194,11 +195,7 @@
                           class="menu-drawer__menu-item menu-drawer__menu-item--child menu-drawer__animated-element focus-inset{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
                         >
                           {% if render_link_image %}
-                            {{
-                              childlink.object.featured_image
-                              | image_url: width: 1024
-                              | image_tag: loading: 'lazy', class: 'menu-drawer__link-image', sizes: 'auto'
-                            }}
+                            {% render 'link-featured-image', link: childlink, class: 'menu-drawer__link-image', sizes: 'auto, 400px' %}
                           {% endif %}
                           <span class="menu-drawer__menu-item-text">{{ childlink.title | escape }}</span>
                         </a>
@@ -263,6 +260,7 @@
                             class="button menu-drawer__back-button focus-inset"
                             aria-expanded="true"
                             on:click="header-drawer/back"
+                            aria-label="{{ 'actions.back' | t }}"
                           >
                             <span class="svg-wrapper icon-caret icon-caret--backward">
                               {{- 'icon-caret.svg' | inline_asset_content -}}
@@ -283,8 +281,10 @@
                         {% liquid
                           assign render_link_image = false
                           if block.settings.menu_style == 'collection_images'
+                            assign catalog_links = link.links | where: 'type', 'catalog_link'
+                            assign collection_list_links = link.links | where: 'type', 'collections_link'
                             assign collection_links = link.links | where: 'type', 'collection_link'
-                            if collection_links.size == link.links.size
+                            if catalog_links.size > 0 or collection_list_links.size > 0 or collection_links.size > 0
                               assign render_link_image = true
                             endif
                           endif
@@ -319,11 +319,11 @@
                                   {% endif %}
                                 >
                                   {% if render_link_image and link.levels == 1 %}
-                                    {{
-                                      childlink.object.featured_image
-                                      | image_url: width: 1024
-                                      | image_tag: loading: 'lazy', class: 'menu-drawer__link-image', sizes: 'auto'
-                                    }}
+                                    {% render 'link-featured-image',
+                                      link: childlink,
+                                      class: 'menu-drawer__link-image',
+                                      sizes: 'auto, 400px'
+                                    %}
                                   {% endif %}
                                   <span class="menu-drawer__menu-item-text">
                                     {{- childlink.title | escape -}}
@@ -358,8 +358,10 @@
                                       {% liquid
                                         assign render_link_image = false
                                         if block.settings.menu_style == 'collection_images'
+                                          assign catalog_links = childlink.links | where: 'type', 'catalog_link'
+                                          assign collection_list_links = childlink.links | where: 'type', 'collections_link'
                                           assign collection_links = childlink.links | where: 'type', 'collection_link'
-                                          if collection_links.size == childlink.links.size
+                                          if catalog_links.size > 0 or collection_list_links.size > 0 or collection_links.size > 0
                                             assign render_link_image = true
                                           endif
                                         endif
@@ -383,14 +385,11 @@
                                               {% endif %}
                                             >
                                               {% if render_link_image %}
-                                                {{
-                                                  grandchildlink.object.featured_image
-                                                  | image_url: width: 1024
-                                                  | image_tag:
-                                                    loading: 'lazy',
-                                                    class: 'menu-drawer__link-image',
-                                                    sizes: 'auto'
-                                                }}
+                                                {% render 'link-featured-image',
+                                                  link: grandchildlink,
+                                                  class: 'menu-drawer__link-image',
+                                                  sizes: 'auto, 400px'
+                                                %}
                                               {% endif %}
                                               <span class="menu-drawer__menu-item-text">
                                                 {{- grandchildlink.title | escape -}}
@@ -415,8 +414,10 @@
                                   {% liquid
                                     assign render_link_image = false
                                     if block.settings.menu_style == 'collection_images'
+                                      assign catalog_links = childlink.links | where: 'type', 'catalog_link'
+                                      assign collection_list_links = childlink.links | where: 'type', 'collections_link'
                                       assign collection_links = childlink.links | where: 'type', 'collection_link'
-                                      if collection_links.size == childlink.links.size
+                                      if catalog_links.size > 0 or collection_list_links.size > 0 or collection_links.size > 0
                                         assign render_link_image = true
                                       endif
                                     endif
@@ -440,14 +441,11 @@
                                           {% endif %}
                                         >
                                           {% if render_link_image %}
-                                            {{
-                                              grandchildlink.object.featured_image
-                                              | image_url: width: 1024
-                                              | image_tag:
-                                                loading: 'lazy',
-                                                class: 'menu-drawer__link-image',
-                                                sizes: 'auto'
-                                            }}
+                                            {% render 'link-featured-image',
+                                              link: grandchildlink,
+                                              class: 'menu-drawer__link-image',
+                                              sizes: 'auto, 400px'
+                                            %}
                                           {% endif %}
                                           <span class="menu-drawer__menu-item-text">
                                             {{- grandchildlink.title | escape -}}
@@ -484,9 +482,9 @@
                                     {% render 'resource-card',
                                       resource: collection.object,
                                       resource_type: 'collection',
-                                      image_width: 500,
                                       style: 'overlay',
-                                      image_aspect_ratio: ratio
+                                      image_aspect_ratio: ratio,
+                                      image_sizes: 'auto, 400px'
                                     %}
                                   </li>
                                 {%- endfor -%}
@@ -496,8 +494,8 @@
                                     {% render 'resource-card',
                                       resource: product,
                                       resource_type: 'product',
-                                      image_width: 300,
-                                      image_aspect_ratio: ratio
+                                      image_aspect_ratio: ratio,
+                                      image_sizes: 'auto, 400px'
                                     %}
                                   </li>
                                 {%- endfor -%}
@@ -558,8 +556,16 @@
         endif
 
         if block.settings.menu_style == 'featured_products'
-          assign collection_linklist = linklist.links | where: 'type', 'collection_link' | first
-          assign top_level_featured_products = collection_linklist.object.products
+          for link in linklist.links
+            if link.type == 'collection_link'
+              assign collection_linklist = link
+              assign top_level_featured_products = collection_linklist.object.products
+              break
+            elsif link.type == 'catalog_link' or link.type == 'collections_link'
+              assign top_level_featured_products = collections.all.products
+              break
+            endif
+          endfor
         endif
       -%}
       {% if top_level_featured_collections.size > 0 or top_level_featured_products.size > 0 %}
@@ -574,9 +580,9 @@
                   {% render 'resource-card',
                     resource: collection.object,
                     resource_type: 'collection',
-                    image_width: 500,
                     style: 'overlay',
-                    image_aspect_ratio: ratio
+                    image_aspect_ratio: ratio,
+                    image_sizes: 'auto, 400px'
                   %}
                 </li>
               {%- endfor -%}
@@ -586,8 +592,8 @@
                   {% render 'resource-card',
                     resource: product,
                     resource_type: 'product',
-                    image_width: 300,
-                    image_aspect_ratio: ratio
+                    image_aspect_ratio: ratio,
+                    image_sizes: 'auto, 400px'
                   %}
                 </li>
               {%- endfor -%}
@@ -608,7 +614,7 @@
     position: initial;
   }
 
-  @media screen and (width >= 750px) {
+  @media screen and (min-width: 750px) {
     .header--desktop header-menu + .header__drawer header-drawer {
       display: none;
     }
@@ -633,7 +639,7 @@
     min-height: 60px;
     align-items: center;
 
-    @media screen and (width >= 750px) {
+    @media screen and (min-width: 750px) {
       min-height: 0;
     }
   }
@@ -645,7 +651,7 @@
   .menu-drawer__navigation {
     padding: 0;
 
-    @media screen and (width >= 750px) {
+    @media screen and (min-width: 750px) {
       margin-top: var(--drawer-header-desktop-top);
     }
   }
@@ -655,7 +661,7 @@
   }
 
   details[open] .header__icon--menu .header-drawer-icon--close {
-    @media screen and (width >= 750px) {
+    @media screen and (min-width: 750px) {
       display: none;
     }
   }
@@ -663,7 +669,7 @@
   details[open] .header__icon--menu .header-drawer-icon--open {
     display: none;
 
-    @media screen and (width >= 750px) {
+    @media screen and (min-width: 750px) {
       display: flex;
     }
   }
@@ -686,7 +692,7 @@
     box-shadow: var(--shadow-drawer);
     flex-direction: column;
 
-    @media screen and (width >= 750px) {
+    @media screen and (min-width: 750px) {
       width: 25rem;
     }
 
@@ -696,7 +702,7 @@
   }
 
   .menu-drawer:has(details[open]) {
-    overflow: hidden;
+    overflow: initial;
   }
 
   .menu-drawer__backdrop {
@@ -750,7 +756,7 @@
     height: 100%;
     overflow-y: auto;
 
-    @media screen and (width >= 750px) {
+    @media screen and (min-width: 750px) {
       margin-top: var(--drawer-header-desktop-top);
     }
   }
@@ -786,7 +792,7 @@
   .menu-drawer__menu--childlist:not(:has(.menu-drawer__animated-element)) {
     margin-block-end: var(--margin-xs);
 
-    @media screen and (width >= 750px) {
+    @media screen and (min-width: 750px) {
       margin-block-end: 2.5rem;
     }
   }
@@ -827,7 +833,7 @@
   .menu-drawer__menu--childlist .menu-drawer__list-item--flat {
     margin-block-end: var(--margin-sm);
 
-    @media screen and (width >= 750px) {
+    @media screen and (min-width: 750px) {
       margin-block-end: var(--margin-lg);
     }
   }
@@ -949,6 +955,28 @@
     object-fit: cover;
   }
 
+  /* Fix alignment for collection image mode links without images in drawer */
+  /* Target menu items in grids that have images */
+  .menu-drawer__menu--grid:has(.menu-drawer__link-image) .menu-drawer__menu-item:not(:has(> .menu-drawer__link-image)) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    row-gap: var(--padding-3xs);
+    padding: 0;
+  }
+
+  .menu-drawer__menu--grid:has(.menu-drawer__link-image)
+    .menu-drawer__menu-item:not(:has(> .menu-drawer__link-image))::before {
+    content: '';
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: var(--color-foreground-muted);
+    opacity: 0.1;
+    border-radius: var(--menu-image-border-radius);
+  }
+
   .menu-drawer__close-button {
     background-color: transparent;
     color: var(--color-foreground);
@@ -980,7 +1008,7 @@
   }
 
   .menu-drawer__menu-item-text {
-    overflow-x: hidden;
+    overflow: hidden;
     text-overflow: ellipsis;
   }
 
@@ -1000,6 +1028,7 @@
     margin: 0;
     padding-block: var(--padding-lg);
     padding-inline-start: var(--padding-xl);
+    flex-shrink: 0;
   }
 
   .menu-drawer__list-item--divider .menu-drawer__menu-item > .svg-wrapper {
@@ -1019,7 +1048,7 @@
     left: 0;
     background-color: var(--color-background);
     z-index: var(--layer-flat);
-    transform: translateX(5%);
+    transform: translateX(-5%);
     visibility: hidden;
     overflow-y: auto;
     opacity: 0;

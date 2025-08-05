@@ -1,20 +1,26 @@
-{% doc %}
+{%- doc -%}
   This snippet is used to render a collection card.
   To be used inside a block to inherit the block object settings.
 
   @param {string} card_image - The image to display in the collection card
   @param {string} children - The content to render inside the collection card
+  @param {object} collection - The collection to render the card for
   @param {object} block - The block object
-  @param {object} [section] - The section object
+  @param {object} section - The section object
 
   @example
-  {% render 'collection-card', children: collection_content %}
-{% enddoc %}
+  {% render 'collection-card',
+    card_image: card_image,
+    children: children,
+    block: block,
+    collection: collection,
+    section: section
+  %}
+{%- enddoc -%}
 
 {% liquid
-  assign collection = block.settings.collection
-
   assign onboarding = false
+
   if collection == blank
     assign onboarding = true
   endif
@@ -39,33 +45,31 @@
   "
   {{- block.shopify_attributes -}}
 >
-  {% if collection != blank or request.design_mode %}
-    <a
-      class="collection-card__link"
-      {% unless onboarding %}
-        href="{{ collection.url }}"
-      {% endunless %}
-    >
-      <span class="visually-hidden">{{ collection.title }}</span>
-    </a>
-    <div class="collection-card__inner">
-      {{ card_image }}
-      <div class="collection-card__content layout-panel-flex--column">
-        {{ children }}
-      </div>
+  <a
+    class="collection-card__link"
+    {% unless onboarding %}
+      href="{{ collection.url }}"
+    {% endunless %}
+  >
+    <span class="visually-hidden">{{ collection.title }}</span>
+  </a>
+  <div class="collection-card__inner">
+    {{ card_image }}
+    <div class="collection-card__content layout-panel-flex--column">
+      {{ children }}
     </div>
-  {% endif %}
+  </div>
 </div>
 
 {% stylesheet %}
   .collection-card {
+    --fixed-card-height: var(--height-small);
+
     width: 100%;
     position: relative;
-    --fixed-card-height: var(--height-small);
   }
 
-  .collection-card > placeholder-image,
-  .collection-card > placeholder-image > img {
+  .collection-card > svg {
     height: 100%;
     width: 100%;
     aspect-ratio: var(--ratio);
@@ -94,6 +98,7 @@
       pointer-events: auto;
     }
   }
+
   /* allow all blocks to be selectable in editor preview */
   .shopify-design-mode .collection-card__content * {
     pointer-events: auto;
@@ -114,6 +119,7 @@
   .collection-card__link {
     position: absolute;
     inset: 0;
+
     /* allows focus outline to have radius in supported browsers */
     border-radius: var(--border-radius);
   }
@@ -152,7 +158,8 @@
     height: 100%;
   }
 
-  .collection-card__image placeholder-image {
+  .collection-card__image svg {
+    height: 100%;
     width: 100%;
   }
 

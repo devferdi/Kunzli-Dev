@@ -248,7 +248,7 @@
         {% endif %}
         <select
           id="{{ localization_style }}Select"
-          class="localization-form__select"
+          class="localization-form__select t-16"
           name="language_code"
           aria-label="{{ 'content.language' | t }}"
           ref="languageInput"
@@ -262,7 +262,9 @@
                 selected
               {% endif %}
             >
-              {{ language.endonym_name | capitalize }}
+           {%- comment -%} {{ language.endonym_name | capitalize }} {%-endcomment -%}
+               {{ language.iso_code | upcase }}
+
             </option>
           {%- endfor -%}
         </select>

@@ -28,11 +28,16 @@
     {%- render 'theme-styles-variables' -%}
     {%- render 'color-schemes' -%}
 
+    
+
     {% if request.design_mode %}
       {%- render 'theme-editor' -%}
     {% endif %}
 
     {{ content_for_header }}
+
+
+    <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
 
 
         {% render 'variables-css' %}

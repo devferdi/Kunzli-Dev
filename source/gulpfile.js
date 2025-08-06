@@ -22,7 +22,7 @@ let rollupCache;
 const __ = {
   assets: "./../assets",
   snippets: "./../snippets"
-}
+} 
 
 // async function buildJsWithCache() {
 //   const bundle = await rollup.rollup({

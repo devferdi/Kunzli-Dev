@@ -33,7 +33,7 @@
         endif
       endunless
     %}
-                {%- if settings.font_size != blank -%}
+    {%- if settings.font_size != blank -%}
       {%- liquid
         assign font_size_rem = settings.font_size | split: 'rem' | first | times: 1.0
         assign fluid_size_cutoff_rem = 3.0
@@ -54,6 +54,10 @@
         --font-size: {{ settings.font_size }};
       {%- endif -%}
     {%- endif -%}
+    {%- if settings.font_size_mobile and settings.font_size_mobile != settings.font_size -%}
+  --font-size-mobile: {{ settings.font_size_mobile }};
+{%- endif -%}
+
     {%- if settings.weight != blank -%}
       --font-weight: {{ settings.weight }};
     {% else %}

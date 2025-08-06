@@ -1,0 +1,33 @@
+{% comment %}
+  Parameters:
+  - href (string): URL
+  - text (string): Button label
+  - icon (optional): HTML or inline SVG/icon name
+  - class (optional): Extra CSS classes
+  - target (optional): e.g. "_blank"
+  - bg_color (optional): Background color (e.g. "#E4002B" or "var(--clr-red-100)")
+{% endcomment %}
+
+<a
+  href="{{ href }}"
+  class="{{ class }}"
+  {% if target %}
+    target="{{ target }}" rel="noopener"
+  {% endif %}
+>
+  <div
+    class="
+      button
+      explore-button
+    "     {% if bg_color %}
+      style="background-color: {{ bg_color }};"
+    {% endif %}
+  >
+    <span class="button__text">{{ text }}</span>
+    {% if icon %}
+      <span class="button__icon">{{ icon }}</span>
+    {% else %}
+      <img src="{{ 'icon-arrow-circle.svg' | asset_url }}" alt="" loading="lazy">
+    {% endif %}
+  </div>
+</a>

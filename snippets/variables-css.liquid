@@ -1,5 +1,4 @@
 <style>
-
   :root {
 
     --clr-white: rgba(255, 255, 255, 1);
@@ -11,7 +10,16 @@
 
     --clr-cream-cray-100: rgba(234, 233, 229, 1);
 
+    --base-padding-mobile: 2rem;
+
+    --base-padding-desktop: 3rem; 
+
   }
+
+  :root {
+  --header-height: 80px; /* default */
+  --marquee-height: 60px; /* default */
+}
 
 
 
@@ -22,7 +30,7 @@
     font-style: normal;
     font-display: swap;
   }
-  
+
   @font-face {
     font-family: 'UncatSans';
     src: url('{{ 'UncatSans-Semibold.woff2' | asset_url }}') format('woff2');
@@ -30,7 +38,7 @@
     font-style: normal;
     font-display: swap;
   }
-  
+
   @font-face {
     font-family: 'UncatSans';
     src: url('{{ 'UncatSans-Bold.woff2' | asset_url }}') format('woff2');
@@ -38,21 +46,23 @@
     font-style: normal;
     font-display: swap;
   }
-  
+
   :root {
     --font-body-family: 'UncatSans', sans-serif;
     --font-body-style: normal;
     --font-body-weight: 400;
     --font-body-weight-bold: 700;
-  
-    --font-heading-family: 'UncatSans', serif;
+
+    --font-heading-family: 'UncatSans', serif; 
     --font-heading-style: normal;
     --font-heading-weight: 400;
-  
+    --font-heading-weight-bold: 700;
+
+
     --font-body-scale: 1.0;
     --font-heading-scale: 1.0;
   }
-  
+
   :root {
     --media-padding: {{ settings.media_padding }}px;
     --media-border-opacity: {{ settings.media_border_opacity | divided_by: 100.0 }};
@@ -63,10 +73,10 @@
     --media-shadow-vertical-offset: {{ settings.media_shadow_vertical_offset }}px;
     --media-shadow-blur-radius: {{ settings.media_shadow_blur }}px;
     --media-shadow-visible: {% if settings.media_shadow_opacity > 0 %}1{% else %}0{% endif %};
-  
+
     --page-width: {{ settings.page_width | divided_by: 10 }}rem;
     --page-width-margin: {% if settings.page_width == '1600' %}2{% else %}0{% endif %}rem;
-  
+
     --product-card-image-padding: {{ settings.card_image_padding | divided_by: 10.0 }}rem;
     --product-card-corner-radius: {{ settings.card_corner_radius | divided_by: 10.0 }}rem;
     --product-card-text-alignment: {{ settings.card_text_alignment }};
@@ -77,7 +87,7 @@
     --product-card-shadow-horizontal-offset: {{ settings.card_shadow_horizontal_offset | divided_by: 10.0 }}rem;
     --product-card-shadow-vertical-offset: {{ settings.card_shadow_vertical_offset | divided_by: 10.0 }}rem;
     --product-card-shadow-blur-radius: {{ settings.card_shadow_blur | divided_by: 10.0 }}rem;
-  
+
     --collection-card-image-padding: {{ settings.collection_card_image_padding | divided_by: 10.0 }}rem;
     --collection-card-corner-radius: {{ settings.collection_card_corner_radius | divided_by: 10.0 }}rem;
     --collection-card-text-alignment: {{ settings.collection_card_text_alignment }};
@@ -88,7 +98,7 @@
     --collection-card-shadow-horizontal-offset: {{ settings.collection_card_shadow_horizontal_offset | divided_by: 10.0 }}rem;
     --collection-card-shadow-vertical-offset: {{ settings.collection_card_shadow_vertical_offset | divided_by: 10.0 }}rem;
     --collection-card-shadow-blur-radius: {{ settings.collection_card_shadow_blur | divided_by: 10.0 }}rem;
-  
+
     --blog-card-image-padding: {{ settings.blog_card_image_padding | divided_by: 10.0 }}rem;
     --blog-card-corner-radius: {{ settings.blog_card_corner_radius | divided_by: 10.0 }}rem;
     --blog-card-text-alignment: {{ settings.blog_card_text_alignment }};
@@ -99,9 +109,9 @@
     --blog-card-shadow-horizontal-offset: {{ settings.blog_card_shadow_horizontal_offset | divided_by: 10.0 }}rem;
     --blog-card-shadow-vertical-offset: {{ settings.blog_card_shadow_vertical_offset | divided_by: 10.0 }}rem;
     --blog-card-shadow-blur-radius: {{ settings.blog_card_shadow_blur | divided_by: 10.0 }}rem;
-  
+
     --badge-corner-radius: {{ settings.badge_corner_radius | divided_by: 10.0 }}rem;
-  
+
     --popup-border-width: {{ settings.popup_border_thickness }}px;
     --popup-border-opacity: {{ settings.popup_border_opacity | divided_by: 100.0 }};
     --popup-corner-radius: {{ settings.popup_corner_radius }}px;
@@ -109,19 +119,19 @@
     --popup-shadow-horizontal-offset: {{ settings.popup_shadow_horizontal_offset }}px;
     --popup-shadow-vertical-offset: {{ settings.popup_shadow_vertical_offset }}px;
     --popup-shadow-blur-radius: {{ settings.popup_shadow_blur }}px;
-  
+
     --drawer-border-width: {{ settings.drawer_border_thickness }}px;
     --drawer-border-opacity: {{ settings.drawer_border_opacity | divided_by: 100.0 }};
     --drawer-shadow-opacity: {{ settings.drawer_shadow_opacity | divided_by: 100.0 }};
     --drawer-shadow-horizontal-offset: {{ settings.drawer_shadow_horizontal_offset }}px;
     --drawer-shadow-vertical-offset: {{ settings.drawer_shadow_vertical_offset }}px;
     --drawer-shadow-blur-radius: {{ settings.drawer_shadow_blur }}px;
-  
+
     --grid-desktop-vertical-spacing: {{ settings.spacing_grid_vertical }}px;
     --grid-desktop-horizontal-spacing: {{ settings.spacing_grid_horizontal }}px;
     --grid-mobile-vertical-spacing: {{ settings.spacing_grid_vertical | divided_by: 2 }}px;
     --grid-mobile-horizontal-spacing: {{ settings.spacing_grid_horizontal | divided_by: 2 }}px;
-  
+
     --text-boxes-border-opacity: {{ settings.text_boxes_border_opacity | divided_by: 100.0 }};
     --text-boxes-border-width: {{ settings.text_boxes_border_thickness }}px;
     --text-boxes-radius: {{ settings.text_boxes_radius }}px;
@@ -130,7 +140,7 @@
     --text-boxes-shadow-horizontal-offset: {{ settings.text_boxes_shadow_horizontal_offset }}px;
     --text-boxes-shadow-vertical-offset: {{ settings.text_boxes_shadow_vertical_offset }}px;
     --text-boxes-shadow-blur-radius: {{ settings.text_boxes_shadow_blur }}px;
-  
+
     --buttons-radius: {{ settings.buttons_radius }}px;
     --buttons-radius-outset: {% if settings.buttons_radius > 0 %}{{ settings.buttons_radius | plus: settings.buttons_border_thickness }}{% else %}0{% endif %}px;
     --buttons-border-width: {% if settings.buttons_border_opacity > 0 %}{{ settings.buttons_border_thickness }}{% else %}0{% endif %}px;
@@ -141,7 +151,7 @@
     --buttons-shadow-vertical-offset: {{ settings.buttons_shadow_vertical_offset }}px;
     --buttons-shadow-blur-radius: {{ settings.buttons_shadow_blur }}px;
     --buttons-border-offset: {% if settings.buttons_radius > 0 or settings.buttons_shadow_opacity > 0 %}0.3{% else %}0{% endif %}px;
-  
+
     --inputs-radius: {{ settings.inputs_radius }}px;
     --inputs-border-width: {{ settings.inputs_border_thickness }}px;
     --inputs-border-opacity: {{ settings.inputs_border_opacity | divided_by: 100.0 }};
@@ -151,7 +161,7 @@
     --inputs-shadow-vertical-offset: {{ settings.inputs_shadow_vertical_offset }}px;
     --inputs-shadow-blur-radius: {{ settings.inputs_shadow_blur }}px;
     --inputs-radius-outset: {% if settings.inputs_radius > 0 %}{{ settings.inputs_radius | plus: settings.inputs_border_thickness }}{% else %}0{% endif %}px;
-  
+
     --variant-pills-radius: {{ settings.variant_pills_radius }}px;
     --variant-pills-border-width: {{ settings.variant_pills_border_thickness }}px;
     --variant-pills-border-opacity: {{ settings.variant_pills_border_opacity | divided_by: 100.0 }};
@@ -161,7 +171,7 @@
     --variant-pills-shadow-blur-radius: {{ settings.variant_pills_shadow_blur }}px;
 
     --scroll-margin-top-mobile: 11.2rem;
-    --scroll-margin-top-desktop: 20rem; 
- 
+    --scroll-margin-top-desktop: 20rem;
+
   }
 </style>

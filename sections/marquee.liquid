@@ -7,13 +7,19 @@
 ></script>
 
 {% assign gap_between_elements = section.settings.gap_between_elements %}
+{% assign gap_between_elements_mobile = section.settings.gap_between_elements_mobile %}
 
-<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+
+<div class="section-background color-{{ section.settings.color_scheme }} "></div>
 <marquee-component
-  class="section spacing-style gap-style color-{{ section.settings.color_scheme }}"
+  class="section spacing-style gap-style color-{{ section.settings.color_scheme }}
+  {% if section.settings.border %}border-top border-bottom{% endif %}"
   style="
     {%- render 'spacing-style', settings: section.settings %};
-    {% render 'gap-style', value: gap_between_elements, name: 'marquee-gap' %}
+{% render 'gap-style',
+  value: gap_between_elements,
+  name: 'marquee-gap',
+  mobile_value: gap_between_elements_mobile %}
     --marquee-direction: {{ section.settings.movement_direction }};
   "
   data-speed-factor="20"
@@ -74,6 +80,18 @@
     align-content: center;
   }
 
+  @media screen and (max-width: 749px) {
+    .gap-style {
+    --marquee-gap: var(--marquee-gap-mobile, var(--marquee-gap));
+  }
+   .marquee__wrapper,
+  .marquee__content,
+  .marquee__repeated-items {
+    gap: var(--marquee-gap-mobile, var(--marquee-gap)) !important;
+  }
+}
+
+
   @media (prefers-reduced-motion: no-preference) {
     marquee-component:not([data-disabled]) .marquee__wrapper {
       animation: marquee-motion var(--marquee-speed) linear infinite var(--marquee-direction);
@@ -130,6 +148,12 @@
       "label": "t:settings.color_scheme",
       "default": "scheme-1"
     },
+    
+    {
+      "type": "checkbox",
+      "id": "border",
+      "label": "Border",
+    },
     {
       "type": "header",
       "content": "t:content.padding"
@@ -158,6 +182,40 @@
       "type": "range",
       "id": "gap_between_elements",
       "label": "t:settings.gap",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Padding mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start_mobile",
+      "label": "Top mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end_mobile",
+      "label": "Bottom mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "gap_between_elements_mobile",
+      "label": "Gap mobile",
       "min": 0,
       "max": 100,
       "step": 1,

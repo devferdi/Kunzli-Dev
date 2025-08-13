@@ -25,9 +25,9 @@
     display: flex;
     flex-direction: column;
   }
-
+ 
   .menu__sub {
-    display: flex; 
+    display: flex;
     flex-direction: column;
     gap: 12px;
 
@@ -44,6 +44,28 @@
 
   .menu__item + .menu__item {
     margin-block-start: 0;
+  }
+}
+
+.menu-custom-footer-utilities {
+  background-color: transparent; 
+
+  .menu__row {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    gap: 30px;
+
+    .menu__item {
+          padding: var(--base-padding-desktop);
+      a {
+        font-size: 1.8rem;
+        line-height: 2rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        padding-bottom: var(--base-padding-desktop);
+      }
+    }
   }
 }
 

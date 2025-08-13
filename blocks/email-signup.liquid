@@ -1,13 +1,13 @@
 
 
 <div
-  class="email-signup-block size-style spacing-style"
+  class="email-signup-block size-style spacing-style  {% if block.settings.custom_class %}custom-{{ block.settings.custom_class }}{% endif %}"
   style="{% render 'size-style', settings: block.settings %}{% render 'spacing-style', settings: block.settings %}"
   {{ block.shopify_attributes }}
 >
   {%- form 'customer', class: 'email-signup__form spacing-style' %}
     <div
-      class="email-signup__input-group {% if block.settings.inherit_color_scheme == false %}color-{{ block.settings.color_scheme }}{% endif %}"
+      class="email-signup__input-group {% if block.settings.inherit_color_scheme == false %}color-{{ block.settings.color_scheme }}{% endif %} "
       style="--border-width: {{ block.settings.border_width }}px; --border-radius: {{ block.settings.border_radius }}px;"
     >
       <label
@@ -291,6 +291,12 @@
       "type": "paragraph",
       "content": "t:content.email_signups_create_customer_profiles"
     },
+    
+{ "type": "text",
+      "id": "custom_class",
+      "label": "Wrapper CSS class",
+     }, 
+
     {
       "type": "select",
       "id": "width",

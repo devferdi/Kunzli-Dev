@@ -11,20 +11,25 @@
   {% render 'group', children: children, settings: block.settings, shopify_attributes: block.shopify_attributes %}
 {%- enddoc -%}
 
+<link rel="stylesheet" href="{{ 'component-group.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>{{ 'component-group.css' | asset_url | stylesheet_tag }}</noscript>
+
 <div
   class="
     group-block
     group-block--height-{{ settings.height }}
     group-block--width-{{ settings.width }}
     border-style
+    border-style-custom
     spacing-style
     size-style
     {% if settings.inherit_color_scheme == false %} color-{{ settings.color_scheme }}{% endif %}
     {{ class }}
+    {% if settings.custom_class %} group-{{ settings.custom_class }}{% endif %}
   "
   style="
-    {% render 'border-override', settings: settings %}
-    {% render 'spacing-style', settings: settings %}
+    {% render 'border-override-custom', settings: block.settings %}
+     {% render 'spacing-style', settings: settings %}
     {% render 'size-style', settings: settings %}
     {{ style }}
   "
@@ -62,6 +67,7 @@
       layout-panel-flex
       layout-panel-flex--{{ settings.content_direction | default: 'column' }}
       {% if settings.vertical_on_mobile %} mobile-column{% endif %}
+      {% if settings.horizontal_alignment_flex_direction_column_mobile %} mobile-column-vertical{% endif %}
     "
     style="{% render 'layout-panel-style', settings: settings %}"
   >

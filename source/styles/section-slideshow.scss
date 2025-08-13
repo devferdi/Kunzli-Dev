@@ -1,0 +1,84 @@
+.custom-reviews-slideshow {
+  .testimonial {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-left: 30vw;
+    padding-right: 30vw;
+    padding-top: 100px;
+    padding-bottom: 100px;
+
+    .testimonial__avatar {
+      width: 7rem;
+      height: 7rem;
+      border-radius: 50px;
+    }
+  }
+
+  slideshow-controls {
+    min-height: fit-content;
+    mix-blend-mode: normal;
+
+    .slideshow-controls__dots {
+      padding: 0; 
+      height: 9px;
+
+      button {
+        --size: 0.9rem;
+      }
+      button {
+        --color: var(--clr-cream-cray-100);
+      }
+
+      button[aria-selected="true"] {
+        --color: #000;
+      }
+    }
+  }
+
+  slideshow-arrows {
+    mix-blend-mode: normal;
+
+    .slideshow-control--style-arrows_custom {
+      display: block;
+      opacity: 1;
+      color: #000;
+      padding: 0 var(--base-padding-desktop);
+
+      .svg-wrapper {
+        height: 30px;
+        width: 30px;
+        svg {
+          height: 30px;
+          width: 30px;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .custom-reviews-slideshow {
+    .testimonial {
+      padding-left: var(--base-padding-mobile);
+      padding-right: var(--base-padding-mobile);
+      padding-top: 50px;
+      padding-bottom: 130px;
+    }
+    slideshow-controls {
+      position: absolute;
+      bottom: 90px;
+    }
+    slideshow-arrows {
+      display: none;
+    }
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .custom-reviews-slideshow {
+    slideshow-controls {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,50 @@
+.slideshow-pagination {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  color: #fff;
+}
+
+.slideshow-bullet {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(234, 233, 229, 0.6);
+  cursor: pointer; 
+}
+
+.slideshow-bullet.is-active {
+  background: #fff;
+}
+
+.slideshow-bullet:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.angled-slideshow {
+  .slideshow-control {
+    span {
+      width: 25px;
+      height: 25px;
+      svg {
+        width: 25px;
+        height: 25px;
+      }
+    }
+  }
+
+  slideshow-arrows {
+    mix-blend-mode: normal !important;
+  }
+
+}
+ 

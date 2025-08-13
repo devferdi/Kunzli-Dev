@@ -33,6 +33,12 @@
       "label": "t:settings.open_new_tab",
       "default": false
     },
+{ "type": "text",
+      "id": "custom_class",
+      "label": "Group CSS class",
+     }, 
+
+
     {
       "type": "header",
       "content": "t:content.layout"
@@ -85,7 +91,8 @@
       "default": "flex-start",
       "visible_if": "{{ block.settings.content_direction == 'row' }}"
     },
-    {
+  
+     {
       "type": "select",
       "id": "vertical_alignment",
       "label": "t:settings.position",
@@ -106,6 +113,7 @@
       "default": "center",
       "visible_if": "{{ block.settings.content_direction == 'row' }}"
     },
+
     {
       "type": "checkbox",
       "id": "align_baseline",
@@ -387,6 +395,11 @@
       "default": 100,
       "visible_if": "{{ block.settings.border != 'none' }}"
     },
+     { "type": "checkbox", "id": "border_top",    "label": "Border top",    "default": true },
+{ "type": "checkbox", "id": "border_right",  "label": "Border right",  "default": true },
+{ "type": "checkbox", "id": "border_bottom", "label": "Border bottom", "default": true },
+{ "type": "checkbox", "id": "border_left",   "label": "Border left",   "default": true },
+
     {
       "type": "range",
       "id": "border_radius",

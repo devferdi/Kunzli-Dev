@@ -90,10 +90,10 @@
     --gallery-aspect-ratio: {{ ratio }};
   "
   data-product-id="{{ product.id }}"
-  {% if settings.show_second_image_on_hover %}
-    on:pointerenter="/previewImage"
-    on:pointerleave="/resetImage"
-  {% endif %}
+{% if settings.show_second_image_on_hover %}
+  data-hover-preview="true"
+{% endif %}
+
   {% if settings.transition_to_main_product %}
     data-view-transition-to-main-product
   {% endif %}
@@ -206,7 +206,10 @@
         slides: slides,
         slide_count: all_media.size,
         show_arrows: show_arrows,
-        attributes: slideshow_attributes
+          show_pagination: true,
+        attributes: slideshow_attributes,
+        container_class: 'angled-slideshow',
+        icon_name: 'custom'
       %}
     </a>
   {% elsif product != blank and product.media.size == 0 %}

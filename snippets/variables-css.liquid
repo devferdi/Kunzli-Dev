@@ -14,7 +14,15 @@
 
     --base-padding-desktop: 3rem; 
 
+    --max-width--body-custom: 63vw;
+
   }
+
+  @media (max-width: 749px) {
+  :root {
+    --max-width--body-custom: calc(100vw - 4rem);
+  }
+}
 
   :root {
   --header-height: 80px; /* default */
@@ -47,16 +55,30 @@
     font-display: swap;
   }
 
+  @font-face {
+    font-family: 'BookAntiqua';
+    src: url('{{ 'Book-Antiqua.ttf' | asset_url }}') format('ttf');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
   :root {
     --font-body-family: 'UncatSans', sans-serif;
     --font-body-style: normal;
     --font-body-weight: 400;
     --font-body-weight-bold: 700;
 
-    --font-heading-family: 'UncatSans', serif; 
+    --font-heading-family: 'BookAntiqua', serif;  
+    --font-heading-style: normal;
+    --font-heading-weight: 400;
+    --font-heading-weight-bold: 600;
+
+    --font-quote-family: 'UncatSans', serif; 
     --font-heading-style: normal;
     --font-heading-weight: 400;
     --font-heading-weight-bold: 700;
+
 
 
     --font-body-scale: 1.0;

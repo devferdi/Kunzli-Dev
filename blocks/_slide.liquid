@@ -1,5 +1,3 @@
-
-
 {%- assign block_index = section.blocks | find_index: 'id', block.id -%}
 {%- assign section_index = section.index -%}
 
@@ -22,6 +20,9 @@
       }
     {% endstyle %}
   {% endif %}
+
+
+    {% if block.settings.show_image %}
 
   <div class="slide__image-container">
     {%- if block.settings.toggle_overlay -%}
@@ -87,6 +88,8 @@
       {{ placeholder_name | placeholder_svg_tag: 'slide__image' }}
     {%- endif -%}
   </div>
+  {% endif %}
+
   <div
     class="spacing-style slide__content{% if block.settings.inherit_color_scheme == false %} color-{{ block.settings.color_scheme }}{% endif %}{% if preview_image or block.settings.toggle_overlay %} background-transparent{% endif %}"
     style="{% render 'spacing-style', settings: block.settings %}"
@@ -174,9 +177,16 @@
   ],
   "settings": [
     {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show Image / Video",
+      "default": true
+    },
+    {
       "type": "select",
       "id": "media_type_1",
       "label": "t:settings.type",
+      "visible_if": "{{ block.settings.image_toggle == 'show' }}",
       "options": [
         {
           "value": "image",
@@ -193,7 +203,7 @@
       "type": "image_picker",
       "id": "image_1",
       "label": "t:settings.image",
-      "visible_if": "{{ block.settings.media_type_1 == 'image' }}"
+      "visible_if": "{{ block.settings.media_type_1 == 'image' and block.settings.show_image }}"
     },
     {
       "type": "video",
@@ -401,6 +411,34 @@
       "default": "to top",
       "visible_if": "{{ block.settings.toggle_overlay and block.settings.overlay_style == 'gradient' }}"
     },
+
+    {
+      "type": "checkbox",
+      "id": "custom_min_height",
+      "label": "Set Minimum Height"
+    },
+    {
+      "type": "range",
+      "id": "custom_min_height_desktop",
+      "label": "desktop",
+      "min": 0,
+      "max": 400,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.custom_min_height }}"
+    },
+    {
+      "type": "range",
+      "id": "custom_min_height_mobile",
+      "label": "desktop",
+      "min": 0,
+      "max": 400,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.custom_min_height }}"
+    },    
     {
       "type": "header",
       "content": "t:content.padding"

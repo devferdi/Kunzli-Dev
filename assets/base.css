@@ -12,7 +12,7 @@ body {
 }
 
 :root {
-  --hover-lift-amount: 4px;
+  --hover-lift-amount: 0px;
   --hover-scale-amount: 1.03;
   --hover-subtle-zoom-amount: 1.015;
   --hover-shadow-color: var(--color-shadow);
@@ -73,6 +73,7 @@ select {
   will-change: transform, box-shadow;
   z-index: var(--layer-flat);
 }
+  
 
 .product-card__link {
   position: absolute;
@@ -4195,6 +4196,8 @@ text-component {
   }
 }
 
+
+
 .product-card:hover,
 .collection-card:hover,
 .resource-card:hover,
@@ -4205,6 +4208,8 @@ text-component {
   transition: transform var(--hover-transition-duration) var(--hover-transition-timing),
     box-shadow var(--hover-transition-duration) var(--hover-transition-timing);
 }
+
+
 
 .header .product-card:hover,
 .header .collection-card:hover,

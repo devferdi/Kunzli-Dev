@@ -1,3 +1,28 @@
+.mt-25 {
+  margin-top: 2.5rem;
+}
+
+.mt-40 {
+  margin-top: 4rem;
+}
+
+@media screen and (min-width: 750px) {
+  .mt-md-25 {
+    margin-top: 2.5rem;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
 .mt-4 {
   margin-top: 0.4rem;
 }
@@ -28,10 +53,6 @@
 
 .mt-36 {
   margin-top: 3.6rem;
-}
-
-.mt-40 {
-  margin-top: 4rem;
 }
 
 .mt-44 {
@@ -75,8 +96,8 @@
 }
 
 .pl-24 {
-    padding-left: 2.4rem;
-  }
+  padding-left: 2.4rem;
+}
 
 .pt-12 {
   padding-top: 1.2rem;
@@ -142,7 +163,7 @@
   .mt-md-56 {
     margin-top: 5.6rem;
   }
-  
+
   .mt-md-64 {
     margin-top: 6.4rem;
   }
@@ -228,7 +249,7 @@
   .mt-lg-80 {
     margin-top: 8rem;
   }
-  
+
   .mt-lg-96 {
     margin-top: 9.6rem;
   }
@@ -241,7 +262,7 @@
     margin-top: 12rem;
   }
 
-    .mt-lg-128 {
+  .mt-lg-128 {
     margin-top: 12.8rem;
   }
 
@@ -265,13 +286,13 @@
     padding-left: 43.2rem;
   }
 }
- 
+
 @media screen and (min-width: 1680px) {
   .pl-xlg-78 {
-    padding-left: 7.8rem; 
-  } 
+    padding-left: 7.8rem;
+  }
 }
- 
+
 @media screen and (min-width: 2560px) {
   .pl-xxlg-108 {
     padding-left: 1.8rem;

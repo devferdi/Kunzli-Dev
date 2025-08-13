@@ -34,7 +34,7 @@
   {%- if section.settings.id != blank -%}
     id="{{ section.settings.id }}"
   {%- else -%}
-    id="{{ section.settings.heading | handle }}"
+    id="{{ section.id }}"
   {%- endif -%}
 >
   {% if block_count == 1 %}

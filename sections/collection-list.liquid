@@ -41,6 +41,11 @@
   endcase
 %}
 
+<link rel="stylesheet" href="{{ 'section-collection-list.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>{{ 'section-collection-list.css' | asset_url | stylesheet_tag }}</noscript>
+
+
+
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
 
 <div
@@ -85,7 +90,10 @@
     # Create an array from the list items to be used for different layout types
     assign list_items_array = list_items | strip | split: '<!--@list/split-->'
   %}
-
+  <div
+    class="border-style border-style-custom"
+    style="{% render 'border-override-custom', settings: section.settings %}"
+  >
   <div
     class="
       resource-list
@@ -118,6 +126,7 @@
       {% when 'editorial' %}
         {% render 'editorial-collection-grid', items: list_items_array %}
     {% endcase %}
+  </div>
   </div>
 
   {% if section.settings.layout_type != 'carousel' and section.settings.carousel_on_mobile %}
@@ -224,6 +233,12 @@
         }
       ],
       "default": "grid"
+    },
+         {
+      "type": "checkbox",
+      "id": "custom_collection_card",
+      "label": "Custom Collection Card Design",
+      "default": false
     },
     {
       "type": "checkbox",
@@ -409,6 +424,58 @@
       "id": "color_scheme",
       "label": "t:settings.color_scheme",
       "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "border",
+      "label": "t:settings.borders",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.none"
+        },
+        {
+          "value": "solid",
+          "label": "t:options.solid"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "min": 0,
+      "max": 10,
+      "step": 0.5,
+      "unit": "px",
+      "label": "t:settings.border_width",
+      "default": 1,
+      "visible_if": "{{ section.settings.border != 'none' }}"
+    },
+    {
+      "type": "range",
+      "id": "border_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "t:settings.border_opacity",
+      "default": 100,
+      "visible_if": "{{ section.settings.border != 'none' }}"
+    },
+        { "type": "checkbox", "id": "border_top",    "label": "Border top",    "default": true },
+{ "type": "checkbox", "id": "border_right",  "label": "Border right",  "default": true },
+{ "type": "checkbox", "id": "border_bottom", "label": "Border bottom", "default": true },
+{ "type": "checkbox", "id": "border_left",   "label": "Border left",   "default": true },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "t:settings.border_radius",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
     },
     {
       "type": "header",

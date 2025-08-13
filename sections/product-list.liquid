@@ -1,3 +1,7 @@
+<link rel="stylesheet" href="{{ 'section-product-list.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>{{ 'section-product-list.css' | asset_url | stylesheet_tag }}</noscript>
+
+
 
 
 {% liquid
@@ -28,6 +32,34 @@
   endcase
 %}
 
+
+{%- style -%}
+  .section:has(.section-{{ section.id }}) {
+    margin-top: {{ section.settings.margin_top_mobile }}px;
+    margin-bottom: {{ section.settings.margin_bottom_mobile }}px;
+  }
+
+  #{{ section.settings.id }} {
+    scroll-margin-top: {% if section.settings.use_default_scroll_margin_top == true %}var(--scroll-margin-top-mobile);
+    {% else %}
+    {{ section.settings.scroll_margin_top_mobile }}px;
+    {% endif %}
+  }
+
+  @media screen and (min-width: 750px) {
+    .section:has(.section-{{ section.id }}) {
+      margin-top: {{ section.settings.margin_top_desktop }}px;
+      margin-bottom: {{ section.settings.margin_bottom_desktop }}px;
+    }
+    #{{ section.settings.id }} {
+      scroll-margin-top: {% if section.settings.use_default_scroll_margin_top == true %}var(--scroll-margin-top-desktop);
+      {% else %}
+      {{ section.settings.scroll_margin_top_desktop }}px;
+      {% endif %}
+    }
+  }
+{%- endstyle -%}
+
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
 <div
   class="
@@ -37,7 +69,13 @@
     section-resource-list
     spacing-style
     gap-style
+    section-{{ section.id }}
   "
+  {%- if section.settings.id != blank -%}
+    id="{{ section.settings.id }}"
+  {%- else -%}
+    id="{{ section.id }}"
+  {%- endif -%}
   style="
     --column-count-mobile: {{ section.settings.mobile_columns }};
     {% render 'spacing-style', settings: section.settings %}
@@ -75,36 +113,56 @@
     assign list_items_array = list_items | strip | split: '<!--@list/split-->'
   %}
 
-  <div
-    class="
-      resource-list
-      {% if section.settings.layout_type == 'carousel' %}
-        force-full-width
+{% assign grid_mode = section.settings.grid_mode | default: 'regular' %}
+
+<div
+  class="
+    resource-list
+    resource-list--grid
+    {% if grid_mode == 'custom' %} grid--custom {% endif %}
+  "
+>
+  {% if grid_mode == 'custom' %}
+    {% assign cols = section.settings.columns | plus: 0 %}
+    {% assign raw = section.settings.grid_rows_pattern | default: 'c-1,c,c-1' %}
+    {% assign tokens = raw | split: ',' %}
+    {% assign built = '' %}
+    {% for t in tokens %}
+      {% assign token = t | strip %}
+      {% if token == 'c' %}
+        {% assign rc = cols %}
+      {% elsif token contains 'c-' %}
+        {% assign minus_val = token | remove: 'c-' | plus: 0 %}
+        {% assign rc = cols | minus: minus_val %}
+      {% else %}
+        {% assign rc = token | plus: 0 %}
       {% endif %}
-      {% if section.settings.carousel_on_mobile and section.settings.layout_type != 'carousel' %}
-        hidden--mobile
-      {% endif %}
-      {{ classes }}
-    "
-    style="{{ styles }}"
-    {% if section.settings.layout_type == 'grid' %}
-      data-testid="resource-list-grid"
-    {% endif %}
-  >
-    {% case section.settings.layout_type %}
-      {% when 'grid' %}
-        {{ list_items }}
-      {% when 'carousel' %}
-        {% render 'resource-list-carousel',
-          ref: 'resourceListCarousel',
-          slides: list_items_array,
-          slide_count: max_items,
-          settings: section.settings
-        %}
-      {% when 'editorial' %}
-        {% render 'editorial-product-grid', items: list_items_array %}
-    {% endcase %}
-  </div>
+      {% if rc < 1 %}{% assign rc = 1 %}{% endif %}
+      {% capture built %}{{ built }}{{ rc }}|{% endcapture %}
+    {% endfor %}
+    {% assign pattern_array = built | split: '|' %}
+
+    {% assign i = 0 %}
+    {% assign total = list_items_array.size %}
+    {% assign patt_len = pattern_array.size %}
+
+    {% for r in (0..999) %}
+      {% if i >= total %}{% break %}{% endif %}
+      {% assign patt_index = r | modulo: patt_len %}
+      {% assign row_cols = pattern_array[patt_index] | plus: 0 %}
+      <div class="resource-list__row" style="--resource-list-columns: repeat({{ row_cols }}, 1fr); --resource-list-column-gap-desktop: {{ section.settings.columns_gap }}px; --resource-list-row-gap-desktop: {{ section.settings.rows_gap }}px;">
+        {% for j in (1..row_cols) %}
+          {% if i >= total %}{% break %}{% endif %}
+          {{ list_items_array[i] }}
+          {% assign i = i | plus: 1 %}
+        {% endfor %}
+      </div>
+    {% endfor %}
+  {% else %}
+    {{ list_items }} {# Your existing regular grid output #}
+  {% endif %}
+</div>
+
 
   {% if section.settings.carousel_on_mobile and section.settings.layout_type != 'carousel' %}
     {% liquid
@@ -183,6 +241,32 @@
       ],
       "default": "grid"
     },
+
+{
+  "type": "select",
+  "id": "grid_mode",
+  "label": "Grid mode",
+  "options": [
+    {
+      "value": "regular",
+      "label": "Regular grid"
+    },
+    {
+      "value": "custom",
+      "label": "Custom row pattern"
+    }
+  ],
+  "default": "regular",
+  "visible_if": "{{ section.settings.layout_type == 'grid' }}"
+},
+{
+  "type": "text",
+  "id": "grid_rows_pattern",
+  "label": "Custom grid row pattern",
+  "info": "Comma-separated numbers or tokens: c (columns), c-1, c-2, etc. Example: c-1,c,c-1",
+  "default": "c-1,c,c-1",
+  "visible_if": "{{ section.settings.layout_type == 'grid' and section.settings.grid_mode == 'custom' }}"
+},
     {
       "type": "checkbox",
       "id": "carousel_on_mobile",
@@ -218,7 +302,7 @@
           "value": "1",
           "label": "t:options.one_number"
         },
-        {
+        { 
           "value": "2",
           "label": "t:options.two_number"
         }
@@ -399,6 +483,88 @@
       "step": 1,
       "unit": "px",
       "default": 0
+    },
+    
+    {
+      "type": "header",
+      "content": "Anchor Point"
+    },
+    {
+      "type": "text",
+      "id": "id",
+      "label": "ID"
+    },
+
+    {
+      "type": "checkbox",
+      "id": "use_default_scroll_margin_top",
+      "default": true,
+      "label": "Use default scroll margin top"
+    },
+
+    {
+      "type": "range",
+      "id": "scroll_margin_top_mobile",
+      "min": 0,
+      "max": 320,
+      "step": 8,
+      "unit": "px",
+      "label": "Scroll margin top (mobile)",
+      "default": 112
+    },
+    {
+      "type": "range",
+      "id": "scroll_margin_top_desktop",
+      "min": 0,
+      "max": 320,
+      "step": 8,
+      "unit": "px",
+      "label": "Scroll margin top (desktop)",
+      "default": 200
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "margin_top_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "Margin top (mobile)",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "Margin bottom (mobile)",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "margin_top_desktop",
+      "min": 0,
+      "max": 192,
+      "step": 8,
+      "unit": "px",
+      "label": "Margin top (desktop)",
+      "default": 128
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_desktop",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "Margin bottom (desktop)",
+      "default": 128
     }
   ],
   "presets": [

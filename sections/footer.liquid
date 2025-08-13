@@ -1,3 +1,5 @@
+<link rel="stylesheet" href="{{ 'section-footer.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>{{ 'section-footer.css' | asset_url | stylesheet_tag }}</noscript>
 
 
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
@@ -22,6 +24,8 @@
       layout-panel-flex--{{ section.settings.content_direction }}
       section-content-wrapper
       {% if section.settings.vertical_on_mobile %} mobile-column{% endif %}
+             {% if section.settings.custom_class %} footer-{{ section.settings.custom_class }}{% endif %}
+
     "
     style="
       {% render 'layout-panel-style', settings: section.settings %}
@@ -69,6 +73,9 @@
       "type": "menu"
     },
     {
+      "type": "menu-with-submenu"
+    },
+    {
       "type": "payment-icons"
     },
     {
@@ -89,6 +96,11 @@
       "type": "header",
       "content": "t:content.layout"
     },
+    
+{ "type": "text",
+      "id": "custom_class",
+      "label": "Footer CSS class",
+     }, 
     {
       "type": "select",
       "id": "content_direction",

@@ -91,6 +91,52 @@
     },
     {
       "type": "select",
+      "id": "horizontal_alignment_mobile",
+      "label": "Alignment mobile",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "t:options.left"
+        },
+        {
+          "value": "center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "flex-end",
+          "label": "t:options.right"
+        },
+        {
+          "value": "space-between",
+          "label": "t:options.space_between"
+        }
+      ],
+      "default": "flex-start",
+      "visible_if": "{{ block.settings.vertical_on_mobile == false }}"
+    },
+        {
+      "type": "select",
+      "id": "horizontal_alignment_flex_direction_column_mobile",
+      "label": "Alignment mobile",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "t:options.left"
+        },
+        {
+          "value": "center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "flex-end",
+          "label": "t:options.right"
+        }
+      ],
+      "default": "center",
+      "visible_if": "{{ block.settings.vertical_on_mobile == true }}"
+    },
+    {
+      "type": "select",
       "id": "vertical_alignment",
       "label": "t:settings.position",
       "options": [
@@ -110,6 +156,7 @@
       "default": "center",
       "visible_if": "{{ block.settings.content_direction == 'row' }}"
     },
+    
     {
       "type": "checkbox",
       "id": "align_baseline",
@@ -138,6 +185,7 @@
       "default": "flex-start",
       "visible_if": "{{ block.settings.content_direction != 'row' }}"
     },
+ 
     {
       "type": "select",
       "id": "vertical_alignment_flex_direction_column",
@@ -444,7 +492,53 @@
       "step": 1,
       "unit": "px",
       "default": 0
-    }
+    },
+
+        {
+      "type": "header",
+      "content": "Padding mobile"
+    },
+    {
+  "type": "range",
+  "id": "padding-block-start_mobile",
+  "label": "Top (Mobile)",
+  "min": 0,
+  "max": 100,
+  "step": 1,
+  "unit": "px",
+  "default": 0
+},
+{
+  "type": "range",
+  "id": "padding-block-end_mobile",
+  "label": "Bottom (Mobile)",
+  "min": 0,
+  "max": 100,
+  "step": 1,
+  "unit": "px",
+  "default": 0
+},
+{
+  "type": "range",
+  "id": "padding-inline-start_mobile",
+  "label": "Left (Mobile)",
+  "min": 0,
+  "max": 100,
+  "step": 1,
+  "unit": "px",
+  "default": 0
+},
+{
+  "type": "range",
+  "id": "padding-inline-end_mobile",
+  "label": "Right (Mobile)",
+  "min": 0,
+  "max": 100,
+  "step": 1,
+  "unit": "px",
+  "default": 0
+}
+
   ],
   "presets": [
     {

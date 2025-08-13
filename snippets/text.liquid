@@ -43,6 +43,10 @@
     if is_rte
       echo ' rte '
     endif
+        if block.settings.custom_class
+      echo ' ' | append: block.settings.custom_class
+          endif
+
   endcapture
 %}
 
@@ -55,7 +59,7 @@
     {% render 'spacing-padding', settings: block.settings %}
     {% render 'typography-style', settings: block.settings %}
     --width: {{ text_width }};
-    --max-width: var(--max-width--{{ type }}-{{ block.settings.max_width }});
+    --max-width: var(--max-width--{{ type }}-{{ block.settings.max_width }}); 
     {% if text_width == "100%" %}
       --text-align: {{ block.settings.alignment }};
     {% endif %}

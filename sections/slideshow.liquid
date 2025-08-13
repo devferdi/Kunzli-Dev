@@ -1,4 +1,5 @@
-
+<link rel="stylesheet" href="{{ 'section-slideshow.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>{{ 'section-slideshow.css' | asset_url | stylesheet_tag }}</noscript>
 
 {% if section.blocks.size > 1 %}
   {% capture controls %}
@@ -6,11 +7,11 @@
       style: section.settings.slideshow_controls_style,
       autoplay: section.settings.autoplay,
       item_count: section.blocks.size,
-      show_arrows: false,
+      show_arrows: false, 
       arrows_on_media: true,
       controls_on_media: true,
       pagination_position: 'center',
-      icon_style: section.settings.icons_style
+      icon_style: section.settings.icons_style 
     -%}
   {% endcapture %}
 {% endif %}
@@ -32,7 +33,7 @@
 %}
 
 <div
-  class="spacing-style section section--{{ section.settings.section_width }} color-{{ section.settings.color_scheme }} disable-section-top-offset"
+  class="spacing-style section section--{{ section.settings.section_width }} color-{{ section.settings.color_scheme }} disable-section-top-offset {{ section.settings.custom_class }}"
   style="{% render 'spacing-padding', settings: section.settings %}"
 >
   {% render 'slideshow',
@@ -82,12 +83,22 @@
           "value": "chevron_large",
           "label": "t:options.large_chevrons"
         },
+        
+        {
+          "value": "arrows_custom",
+          "label": "Custom Arrows"
+        },
         {
           "value": "none",
           "label": "t:options.none"
         }
       ],
       "default": "arrows_large"
+    },
+       {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom Class",
     },
     {
       "type": "select",

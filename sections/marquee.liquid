@@ -30,7 +30,7 @@
     ref="wrapper"
   >
     <div
-      class="marquee__content"
+      class="marquee__content {% if section.settings.highlight_text %}has-highlight-first{% endif %}"
       ref="content"
     >
       <div class="marquee__repeated-items">
@@ -79,6 +79,23 @@
   .marquee__repeated-items > * {
     align-content: center;
   }
+
+  .marquee__content.has-highlight-first
+  > .marquee__repeated-items
+  > .text-block p {
+  color: rgba(255, 255, 255, 0.3) !important;
+  font-weight: 500;
+}
+
+
+.marquee__content.has-highlight-first
+  > .marquee__repeated-items:first-child
+  > .text-block p {
+  color: #fff !important;
+  font-weight: 500;
+}
+
+
 
   @media screen and (max-width: 749px) {
     .gap-style {
@@ -154,6 +171,12 @@
       "id": "border",
       "label": "Border",
     },
+    
+    {
+      "type": "checkbox",
+      "id": "highlight_text",
+      "label": "Highlight 1st Text",
+    },
     {
       "type": "header",
       "content": "t:content.padding"
@@ -200,7 +223,7 @@
       "max": 100,
       "step": 1,
       "unit": "px",
-      "default": 24
+      "default": 0
     },
     {
       "type": "range",
@@ -210,7 +233,7 @@
       "max": 100,
       "step": 1,
       "unit": "px",
-      "default": 24
+      "default": 0
     },
     {
       "type": "range",
@@ -220,7 +243,7 @@
       "max": 100,
       "step": 1,
       "unit": "px",
-      "default": 24
+      "default": 0
     }
   ],
   "presets": [

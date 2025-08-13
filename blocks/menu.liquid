@@ -37,7 +37,7 @@
       "
       {{ block.shopify_attributes }}
     >
-      <summary class="menu__heading{% if heading == blank %} menu__heading--empty{% endif %} {{ block.settings.heading_preset }}">
+      <summary class="menu__heading{% if heading == blank %} menu__heading--empty{% endif %} {{ block.settings.heading_preset }} {{ block.settings.custom_class }}">
         <span class="menu__heading__default">{{ heading }}</span>
         <span class="menu__heading__accordion">
           {{ heading | default: menu.title }}
@@ -246,6 +246,11 @@
       ],
       "default": "h3"
     },
+    { "type": "text",
+      "id": "custom_class",
+      "label": "Heading CSS class",
+            "visible_if": "{{ block.settings.heading_preset == '' }}"
+     }, 
     {
       "type": "select",
       "id": "link_preset",

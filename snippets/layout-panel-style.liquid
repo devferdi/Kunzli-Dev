@@ -23,6 +23,9 @@
   if settings.vertical_on_mobile and vertical_alignment == 'last baseline'
     assign vertical_alignment_mobile = 'flex-end'
   endif
+
+assign horizontal_alignment_mobile = settings.horizontal_alignment_flex_direction_column_mobile
+
 -%}
 
 --flex-direction: {{ settings.content_direction | default: 'column' }}; --flex-wrap: nowrap;
@@ -31,3 +34,4 @@
 
 --horizontal-alignment: {{ horizontal_alignment }}; --vertical-alignment: {{ vertical_alignment }};
 --vertical-alignment-mobile: {{ vertical_alignment_mobile }};
+--horizontal-alignment-mobile: {{ horizontal_alignment_mobile }};

@@ -21,10 +21,20 @@
   @param {string} [arrows_position] - The position of the arrows, defaults to 'bottom'
   @param {string} [attributes] - Additional attributes to add to the slideshow component
   @param {boolean} [header] - The title of the slideshow
+  @param {string} [icon_name]
+
 
   @example
   {% render 'slideshow', slides: slides, slide_count: collection.products.size, ref: 'mobileSlideshow' %}
 {%- enddoc -%}
+
+<link rel="stylesheet" href="{{ 'component-slideshow.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>{{ 'component-slideshow.css' | asset_url | stylesheet_tag }}</noscript>
+
+<script src="{{ 'component-slideshow.js' | asset_url }}" defer="defer"></script> 
+
+
+
 
 {% assign class = class | strip %}
 {% assign style = style | strip %}
@@ -53,9 +63,14 @@
   {% if header != blank %}
     {{ header }}
   {% endif %}
-  <slideshow-container ref="slideshowContainer">
+  <slideshow-container
+    ref="slideshowContainer"
+    {% if container_class != blank %}
+      class="{{ container_class }}"
+    {% endif %}
+  >
     {% if show_arrows and disabled != true %}
-      {% render 'slideshow-arrows', icon_style: icon_style, arrows_position: arrows_position %}
+      {% render 'slideshow-arrows', icon_style: icon_style, arrows_position: arrows_position, icon_name: icon_name %}
     {% endif %}
     {% if slideshow_arrows and disabled != true %}
       {{ slideshow_arrows }}
@@ -72,6 +87,31 @@
     >
       {{ slides }}
     </slideshow-slides>
+{% assign slide_count_num = slide_count | plus: 0 %}
+{% assign last_index = slide_count_num | minus: 1 %}
+{% assign initial_index = initial_slide | default: 0 | plus: 0 %}
+
+{% if show_pagination and slide_count_num > 1 %}
+  <slideshow-pagination
+    class="slideshow-pagination"
+    role="tablist"
+    aria-label="Slide pagination"
+  >
+    {% for i in (0..last_index) %}
+      <button
+        type="button"
+        class="slideshow-bullet{% if i == initial_index %} is-active{% endif %}"
+        aria-label="Go to slide {{ i | plus: 1 }}"
+        aria-controls="slide-{{ i }}"
+        data-index="{{ i }}"
+        on:click="/goTo"
+      ></button>
+    {% endfor %}
+  </slideshow-pagination>
+{% endif %}
+
+
+
   </slideshow-container>
   {{ controls }}
 </slideshow-component>

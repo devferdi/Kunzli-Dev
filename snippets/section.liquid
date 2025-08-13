@@ -5,9 +5,44 @@
   @param {string} children - The children of the section
 {%- enddoc -%}
 
-<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<link rel="stylesheet" href="{{ 'section-section.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>{{ 'section-section.css' | asset_url | stylesheet_tag }}</noscript>
+
+
+{%- style -%}
+  .section-{{ section.id }} {
+    margin-top: {{ section.settings.margin_top_mobile }}px;
+    margin-bottom: {{ section.settings.margin_bottom_mobile }}px;
+  }
+
+  #{{ section.settings.id }} {
+    scroll-margin-top: {% if section.settings.use_default_scroll_margin_top == true %}var(--scroll-margin-top-mobile);
+    {% else %}
+    {{ section.settings.scroll_margin_top_mobile }}px;
+    {% endif %}
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }} {
+      margin-top: {{ section.settings.margin_top_desktop }}px;
+      margin-bottom: {{ section.settings.margin_bottom_desktop }}px;
+    }
+    
+    #{{ section.settings.id }} {
+      scroll-margin-top: {% if section.settings.use_default_scroll_margin_top == true %}var(--scroll-margin-top-desktop);
+      {% else %}
+      {{ section.settings.scroll_margin_top_desktop }}px;
+      {% endif %}
+    }
+  }
+{%- endstyle -%}
+
+
+<div class="section-background color-{{ section.settings.color_scheme }} {{section.settings.custom_class}}-background"
+
+></div>
 <div
-  class="section section--{{ section.settings.section_width }} color-{{ section.settings.color_scheme }}"
+  class="section section--{{ section.settings.section_width }} color-{{ section.settings.color_scheme }} section-{{ section.id }} {{section.settings.custom_class}}-content"
 
   {% if request.visual_preview_mode %}
     data-shopify-visual-preview
@@ -26,6 +61,11 @@
      --section-preview-height: 600px;
      {% endif %}
   "
+  {%- if section.settings.id != blank -%}
+    id="{{ section.settings.id }}"
+  {%- else -%}
+    id="{{ section.id }}"
+  {%- endif -%}
 >
   <div class="custom-section-background">
     {% render 'background-media',
@@ -38,8 +78,8 @@
   </div>
 
   <div
-    class="border-style custom-section-content"
-    style="{% render 'border-override', settings: section.settings %}"
+    class="border-style border-style-custom custom-section-content"
+    style="{% render 'border-override-custom', settings: section.settings %}"
   >
     {% if section.settings.toggle_overlay %}
       {% render 'overlay', settings: section.settings, layer: '0' %}

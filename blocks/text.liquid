@@ -11,6 +11,8 @@
       "label": "t:settings.text",
       "default": "t:html_defaults.share_information_about_your"
     },
+
+
     {
       "type": "header",
       "content": "t:content.layout"
@@ -47,6 +49,10 @@
         {
           "value": "none",
           "label": "t:options.none"
+        },
+          {
+          "value": "custom",
+          "label": "Custom"
         }
       ],
       "default": "normal"
@@ -102,11 +108,21 @@
         {
           "value": "custom",
           "label": "t:options.custom"
-        }
+        },
+          {
+          "value": "custom-class",
+          "label": "Custom Class"
+        },
+
       ],
       "default": "rte",
       "info": "t:info.edit_presets_in_theme_settings"
     },
+     { "type": "text",
+      "id": "custom_class",
+      "label": "Wrapper CSS class",
+            "visible_if": "{{ block.settings.type_preset == 'custom-class' }}"
+     },
     {
       "type": "select",
       "id": "font",
@@ -457,7 +473,51 @@
       "step": 1,
       "unit": "px",
       "default": 0
-    }
+    },
+        {
+      "type": "header",
+      "content": "Padding mobile"
+    },
+    {
+  "type": "range",
+  "id": "padding-block-start_mobile",
+  "label": "Top (Mobile)",
+  "min": 0,
+  "max": 100,
+  "step": 1,
+  "unit": "px",
+  "default": 0
+},
+{
+  "type": "range",
+  "id": "padding-block-end_mobile",
+  "label": "Bottom (Mobile)",
+  "min": 0,
+  "max": 100,
+  "step": 1,
+  "unit": "px",
+  "default": 0
+},
+{
+  "type": "range",
+  "id": "padding-inline-start_mobile",
+  "label": "Left (Mobile)",
+  "min": 0,
+  "max": 100,
+  "step": 1,
+  "unit": "px",
+  "default": 0
+},
+{
+  "type": "range",
+  "id": "padding-inline-end_mobile",
+  "label": "Right (Mobile)",
+  "min": 0,
+  "max": 100,
+  "step": 1,
+  "unit": "px",
+  "default": 0
+}
   ],
   "presets": [
     {

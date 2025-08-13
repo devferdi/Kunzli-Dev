@@ -29,6 +29,11 @@
       "type": "header",
       "content": "t:content.layout"
     },
+        {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom Class",
+    },
     {
       "type": "select",
       "id": "content_direction",
@@ -338,6 +343,11 @@
       "default": 100,
       "visible_if": "{{ section.settings.border != 'none' }}"
     },
+    { "type": "checkbox", "id": "border_top",    "label": "Border top",    "default": true },
+{ "type": "checkbox", "id": "border_right",  "label": "Border right",  "default": true },
+{ "type": "checkbox", "id": "border_bottom", "label": "Border bottom", "default": true },
+{ "type": "checkbox", "id": "border_left",   "label": "Border left",   "default": true },
+
     {
       "type": "range",
       "id": "border_radius",
@@ -418,6 +428,89 @@
       "step": 1,
       "unit": "px",
       "default": 0
+    },
+    
+
+    {
+      "type": "header",
+      "content": "Anchor Point"
+    },
+    {
+      "type": "text",
+      "id": "id",
+      "label": "ID"
+    },
+
+    {
+      "type": "checkbox",
+      "id": "use_default_scroll_margin_top",
+      "default": true,
+      "label": "Use default scroll margin top"
+    },
+
+    {
+      "type": "range",
+      "id": "scroll_margin_top_mobile",
+      "min": 0,
+      "max": 320,
+      "step": 8,
+      "unit": "px",
+      "label": "Scroll margin top (mobile)",
+      "default": 112
+    },
+    {
+      "type": "range",
+      "id": "scroll_margin_top_desktop",
+      "min": 0,
+      "max": 320,
+      "step": 4,
+      "unit": "px",
+      "label": "Scroll margin top (desktop)",
+      "default": 200
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "margin_top_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Margin top (mobile)",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Margin bottom (mobile)",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "margin_top_desktop",
+      "min": 0,
+      "max": 192,
+      "step": 4,
+      "unit": "px",
+      "label": "Margin top (desktop)",
+      "default": 128
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_desktop",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "Margin bottom (desktop)",
+      "default": 128
     }
   ],
   "presets": [

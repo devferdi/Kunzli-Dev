@@ -1,4 +1,3 @@
-
 {%- doc -%}
   Renders a header menu block.
 
@@ -964,7 +963,7 @@
       "id": "navigation_bar",
       "label": "t:settings.navigation_bar"
     },
-     {
+    {
       "type": "checkbox",
       "id": "menu_icon",
       "label": "Show Burger Icon",
@@ -974,9 +973,9 @@
       "type": "text",
       "id": "menu_text",
       "label": "Menu Text",
-      "visible_if": "{{ block.settings.menu_icon }}"
+      "visible_if": "{{ block.settings.menu_icon == false }}"
     },
-        {
+    {
       "type": "color_scheme",
       "id": "color_scheme_navigation_bar",
       "label": "t:settings.navigation_bar_color_scheme",

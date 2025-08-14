@@ -49,6 +49,7 @@
             "type_font_tertiary_link": "body",
             "type_case_tertiary_link": "none",
             "navigation_bar": false,
+            "menu_text": true,
             "color_scheme_navigation_bar": "",
             "drawer_accordion": false,
             "drawer_accordion_expand_first": false,

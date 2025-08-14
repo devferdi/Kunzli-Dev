@@ -40,7 +40,6 @@
         {% endif %}
       {% endunless %}
     >
-      <span class="social-icons__icon-label">{{ platform | capitalize }}</span>
       <svg
         class="social-icons__icon"
         aria-hidden="true"
@@ -50,6 +49,8 @@
       >
         {%- render 'icon', icon: platform -%}
       </svg>
+      <span class="social-icons__icon-label">{{ platform | capitalize }}</span>
+      
     </a>
   </div>
 {% endif %}

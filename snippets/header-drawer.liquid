@@ -43,12 +43,17 @@
       aria-label="{{ 'accessibility.menu' | t }}"
       on:click="/toggle"
     >
-      <span class="svg-wrapper header-drawer-icon header-drawer-icon--open">
-        {{- 'icon-menu.svg' | inline_asset_content -}}
-      </span>
-      <span class="svg-wrapper header-drawer-icon header-drawer-icon--close">
-        {{- 'icon-close.svg' | inline_asset_content -}}
-      </span>
+      {% if block.settings.menu_icon %}
+        <span class="svg-wrapper header-drawer-icon header-drawer-icon--open">
+          {{- 'icon-menu.svg' | inline_asset_content -}}
+        </span>
+        <span class="svg-wrapper header-drawer-icon header-drawer-icon--close">
+          {{- 'icon-close.svg' | inline_asset_content -}}
+        </span>
+
+      {% elsif block.settings.menu_text %}
+        {{ block.settings.menu_text }}
+      {% endif %}
     </summary>
     <div
       data-header-drawer
@@ -146,7 +151,11 @@
                               {% endif %}
                             >
                               {% if render_link_image %}
-                                {% render 'link-featured-image', link: childlink, class: 'menu-drawer__link-image', sizes: 'auto, 400px' %}
+                                {% render 'link-featured-image',
+                                  link: childlink,
+                                  class: 'menu-drawer__link-image',
+                                  sizes: 'auto, 400px'
+                                %}
                               {% endif %}
                               <span class="menu-drawer__menu-item-text">{{ childlink.title | escape }}</span>
                             </a>
@@ -195,7 +204,11 @@
                           class="menu-drawer__menu-item menu-drawer__menu-item--child menu-drawer__animated-element focus-inset{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
                         >
                           {% if render_link_image %}
-                            {% render 'link-featured-image', link: childlink, class: 'menu-drawer__link-image', sizes: 'auto, 400px' %}
+                            {% render 'link-featured-image',
+                              link: childlink,
+                              class: 'menu-drawer__link-image',
+                              sizes: 'auto, 400px'
+                            %}
                           {% endif %}
                           <span class="menu-drawer__menu-item-text">{{ childlink.title | escape }}</span>
                         </a>

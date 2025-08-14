@@ -964,7 +964,19 @@
       "id": "navigation_bar",
       "label": "t:settings.navigation_bar"
     },
+     {
+      "type": "checkbox",
+      "id": "menu_icon",
+      "label": "Show Burger Icon",
+      "default": true
+    },
     {
+      "type": "text",
+      "id": "menu_text",
+      "label": "Menu Text",
+      "visible_if": "{{ block.settings.menu_icon }}"
+    },
+        {
       "type": "color_scheme",
       "id": "color_scheme_navigation_bar",
       "label": "t:settings.navigation_bar_color_scheme",

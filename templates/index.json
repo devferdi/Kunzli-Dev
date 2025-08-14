@@ -621,6 +621,7 @@
           "settings": {
             "link": "",
             "open_in_new_tab": false,
+            "custom_class": "",
             "content_direction": "row",
             "vertical_on_mobile": true,
             "horizontal_alignment": "center",
@@ -643,6 +644,10 @@
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
+            "border_top": true,
+            "border_right": true,
+            "border_bottom": true,
+            "border_left": true,
             "border_radius": 0,
             "placeholder": "",
             "toggle_overlay": false,
@@ -855,6 +860,7 @@
           "settings": {
             "link": "",
             "open_in_new_tab": false,
+            "custom_class": "",
             "content_direction": "column",
             "vertical_on_mobile": true,
             "horizontal_alignment": "flex-start",
@@ -877,6 +883,10 @@
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
+            "border_top": true,
+            "border_right": true,
+            "border_bottom": true,
+            "border_left": true,
             "border_radius": 0,
             "placeholder": "",
             "toggle_overlay": false,
@@ -1132,6 +1142,17 @@
         "padding-block-end": 0
       }
     },
+    "reviews_slideshow_cm6Awj": {
+      "type": "reviews-slideshow",
+      "name": "Reviews slideshow",
+      "settings": {
+        "definition_handle": "reviews",
+        "only_published": false,
+        "sort_by": "created_at",
+        "sort_dir": "asc",
+        "limit": 12
+      }
+    },
     "slideshow_gzDA8P": {
       "type": "slideshow",
       "blocks": {
@@ -1322,6 +1343,7 @@
     "marquee_NTDzgk",
     "section_yrXTB4",
     "collection_list_ExAGgp",
+    "reviews_slideshow_cm6Awj",
     "slideshow_gzDA8P"
   ]
 }

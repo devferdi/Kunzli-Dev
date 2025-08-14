@@ -86,6 +86,7 @@
               "type": "email-signup",
               "name": "t:names.email_signup",
               "settings": {
+                "heading": "Newsletter",
                 "custom_class": "footer-email",
                 "width": "fill",
                 "custom_width": 100,
@@ -212,7 +213,7 @@
             "align_baseline": false,
             "horizontal_alignment_flex_direction_column": "flex-start",
             "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
+            "gap": 0,
             "width": "fill",
             "custom_width": 100,
             "width_mobile": "fill",
@@ -252,7 +253,7 @@
                 "max_width": "normal",
                 "alignment": "center",
                 "type_preset": "custom-class",
-                "custom_class": "c-white c-50 c-md-60",
+                "custom_class": "c-white c-50 c-md-60 hidden--mobile",
                 "font": "var(--font-body--family)",
                 "font_size": "1.6rem",
                 "font_size_mobile": "1.6rem",
@@ -268,10 +269,10 @@
                 "padding-block-end": 180,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0,
-                "padding-block-start_mobile": 124,
-                "padding-block-end_mobile": 124,
-                "padding-inline-start_mobile": 0,
-                "padding-inline-end_mobile": 0
+                "padding-block-start_mobile": 104,
+                "padding-block-end_mobile": 104,
+                "padding-inline-start_mobile": 40,
+                "padding-inline-end_mobile": 40
               },
               "blocks": {}
             },
@@ -279,10 +280,65 @@
               "type": "menu-with-submenu",
               "name": "Footer Utilities",
               "settings": {
-                "menu": "main-menu",
-                "custom_class": "custom-footer-utilities",
+                "menu": "footer-utilities",
+                "custom_class": "custom-footer-utilities hidden--mobile",
                 "heading": "",
-                "menu_spacing": 12,
+                "menu_spacing": 0,
+                "show_as_accordion": false,
+                "accordion_icon": "caret",
+                "accordion_dividers": false,
+                "inherit_color_scheme": true,
+                "color_scheme": "",
+                "heading_preset": "h3",
+                "heading_custom_class": "",
+                "link_preset": "paragraph",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_87XX8L": {
+              "type": "text",
+              "name": "Text Mobile",
+              "settings": {
+                "text": "<p>Shoes by Künzli. <br/>Since 1927.</p>",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "center",
+                "type_preset": "custom-class",
+                "custom_class": "c-white c-50 c-md-60 hidden--desktop",
+                "font": "var(--font-body--family)",
+                "font_size": "1.6rem",
+                "font_size_mobile": "1.6rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": true,
+                "background_color": "#dc0c15",
+                "corner_radius": 0,
+                "padding-block-start": 180,
+                "padding-block-end": 180,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0,
+                "padding-block-start_mobile": 104,
+                "padding-block-end_mobile": 104,
+                "padding-inline-start_mobile": 40,
+                "padding-inline-end_mobile": 40
+              },
+              "blocks": {}
+            },
+            "menu_with_submenu_R686xc": {
+              "type": "menu-with-submenu",
+              "name": "Footer Utilities Mobile",
+              "settings": {
+                "menu": "footer-utilities-mobile",
+                "custom_class": "custom-footer-utilities hidden--desktop",
+                "heading": "",
+                "menu_spacing": 0,
                 "show_as_accordion": false,
                 "accordion_icon": "caret",
                 "accordion_dividers": false,
@@ -301,7 +357,9 @@
           },
           "block_order": [
             "text_6RPPYM",
-            "menu_with_submenu_UMUwTy"
+            "menu_with_submenu_UMUwTy",
+            "text_87XX8L",
+            "menu_with_submenu_R686xc"
           ]
         }
       },

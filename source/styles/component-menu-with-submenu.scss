@@ -53,17 +53,22 @@
   .menu__row {
     display: flex;
     flex-direction: row;
+    place-content: center;
     width: 100%;
     gap: 30px;
+    background-color: #dc0c15;
+  .menu__item+.menu__item {
+    margin-block-start: 0;
+  }
 
     .menu__item {
-          padding: var(--base-padding-desktop);
+              padding-bottom: var(--base-padding-desktop);
+
       a {
-        font-size: 1.8rem;
-        line-height: 2rem;
-        font-weight: 500;
-        text-transform: uppercase;
-        padding-bottom: var(--base-padding-desktop);
+        font-size: 1.4rem;
+        line-height: 3rem;
+        font-weight: 400;
+        color: #fff;
       }
     }
   }
@@ -92,6 +97,7 @@
     }
 
     .menu__sub .menu__item {
+      gap: 10px;
       a {
         font-size: 1.4rem;
         font-weight: 500;
@@ -101,4 +107,27 @@
       }
     }
   }
+
+  
+.menu-custom-footer-utilities {
+  background-color: transparent; 
+
+  .menu__row {
+    gap: 27px;
+  .menu__item+.menu__item {
+    margin-block-start: 0;
+  }
+
+    .menu__item {
+              padding-bottom: var(--base-padding-mobile);
+
+      a {
+        font-size: 1.4rem;
+        line-height: 3rem;
+        font-weight: 400;
+        color: #fff;
+      }
+    }
+  }
+}
 }

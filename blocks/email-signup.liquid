@@ -5,6 +5,18 @@
   style="{% render 'size-style', settings: block.settings %}{% render 'spacing-style', settings: block.settings %}"
   {{ block.shopify_attributes }}
 >
+        {% if block.settings.heading %}
+
+<div class="email-signup__heading">
+  <a class="t-medium t-uppercase h-16 h-md-18">
+{{ block.settings.heading }}
+  </a> 
+
+  </div>
+{% endif %}
+
+
+
   {%- form 'customer', class: 'email-signup__form spacing-style' %}
     <div
       class="email-signup__input-group {% if block.settings.inherit_color_scheme == false %}color-{{ block.settings.color_scheme }}{% endif %} "
@@ -50,7 +62,7 @@
             aria-hidden="true"
             class="email-signup__button-icon"
           >
-            {% render 'icon', icon: 'arrow' %}
+            {% render 'icon', icon: 'custom-arrow' %}
           </svg>
         {% endif %}
       </button>
@@ -61,7 +73,7 @@
         id="Email-signup__message-error-{{ block.id }}"
         class="email-signup__message email-signup__message--error"
         tabindex="-1"
-      >
+      > 
         <svg
           viewBox="0 0 20 20"
           xmlns="http://www.w3.org/2000/svg"
@@ -291,6 +303,10 @@
       "type": "paragraph",
       "content": "t:content.email_signups_create_customer_profiles"
     },
+    { "type": "text",
+      "id": "heading",
+      "label": "Heading",
+     }, 
     
 { "type": "text",
       "id": "custom_class",

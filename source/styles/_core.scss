@@ -24,6 +24,13 @@ body {
   padding: var(--base-padding-mobile);
 }
 
+  .base-padding-half {
+    padding-top: calc(var(--base-padding-desktop) / 2);
+    padding-right: var(--base-padding-mobile);
+    padding-bottom: calc(var(--base-padding-desktop) / 2);
+    padding-left: var(--base-padding-mobile);
+  }
+
 .base-padding-sides {
   padding: 0 var(--base-padding-mobile);
 }
@@ -54,8 +61,8 @@ body {
 }
 
 .explore-button.style-2 {
-  background-color: #000;
-  color: #fff;
+  background-color: transparent;
+  color: #000;
 }
 
 .resource-list__row {
@@ -95,6 +102,13 @@ body {
 
   .base-padding {
     padding: var(--base-padding-desktop);
+  }
+
+  .base-padding-half {
+    padding-top: calc(var(--base-padding-desktop) / 2);
+    padding-right: var(--base-padding-desktop);
+    padding-bottom: calc(var(--base-padding-desktop) / 2);
+    padding-left: var(--base-padding-desktop);
   }
 
   .base-padding-sides {

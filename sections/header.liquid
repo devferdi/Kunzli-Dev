@@ -1,5 +1,3 @@
-
-
 {% liquid
   assign order = 'logo,menu,search,mobile_search,actions,localization'
 
@@ -512,7 +510,7 @@
       }
 
       &:not(:has(.account-actions)) .search-action {
-        grid-area: leftB; 
+        grid-area: leftB;
       }
 
       .search-action {
@@ -852,6 +850,28 @@
       ],
       "default": "top",
       "visible_if": "{{ section.settings.show_country or section.settings.show_language }}"
+    },
+    {
+      "type": "header",
+      "content": "Händlerlogin"
+    },
+    {
+      "type": "checkbox",
+      "id": "handler_login",
+      "label": "Show B2B login",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "handler_login_title",
+      "label": "Login Title",
+      "visible_if": "{{ section.settings.handler_login == true }}"
+    },
+    {
+      "type": "url",
+      "id": "handler_login_link",
+      "label": "Link to Login Page",
+      "visible_if": "{{ section.settings.handler_login == true }}"
     },
     {
       "type": "header",

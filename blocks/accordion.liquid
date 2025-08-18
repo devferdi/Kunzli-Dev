@@ -1,5 +1,3 @@
-
-
 <div
   class="accordion accordion--{{ block.id }} accordion--{{ block.settings.icon }} border-style spacing-style{% if block.settings.inherit_color_scheme == false %} color-{{ block.settings.color_scheme }}{% endif %}{% if block.settings.dividers %} accordion--dividers{% endif %}"
   style="
@@ -51,7 +49,11 @@
   }
 
   .accordion--caret .icon-plus,
-  .accordion--plus .icon-caret {
+  .accordion--caret .icon-custom-arrow,
+  .accordion--plus .icon-caret,
+  .accordion--plus .icon-custom-arrow,
+  .accordion--custom_arrow .icon-plus,
+  .accordion--custom_arrow .icon-caret {
     display: none;
   }
 
@@ -90,6 +92,10 @@
         {
           "value": "plus",
           "label": "t:options.plus"
+        },
+        {
+          "value": "custom_arrow",
+          "label": "Custom Arrows"
         }
       ],
       "default": "caret"

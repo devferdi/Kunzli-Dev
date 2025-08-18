@@ -52,7 +52,7 @@
         </span>
 
       {% elsif block.settings.menu_text %}
-        {{ block.settings.menu_text }}
+        <span class="t-16"> {{ block.settings.menu_text }}</span>
       {% endif %}
     </summary>
     <div
@@ -63,16 +63,26 @@
         color-{{ settings.drawer_color_scheme }}
       "
     >
-      <button
-        class="button menu-drawer__close-button"
-        type="button"
-        aria-label="{{ 'actions.close' | t }}"
-        on:click="/close"
-      >
-        <span class="svg-wrapper header-drawer-icon header-drawer-icon--close">
-          {{- 'icon-close.svg' | inline_asset_content -}}
-        </span>
-      </button>
+      <div class="menu-drawer__top">
+        {% if block.settings.menu_text %}
+          <span class="t-16">{{ block.settings.menu_text }}</span>
+        {% endif %}
+
+        <button
+          class="button menu-drawer__close-button"
+          type="button"
+          aria-label="{{ 'actions.close' | t }}"
+          on:click="/close"
+        >
+          {% if block.settings.menu_icon_close %}
+            <span class="svg-wrapper header-drawer-icon header-drawer-icon--close">
+              {{- 'icon-close.svg' | inline_asset_content -}}
+            </span>
+          {% elsif block.settings.menu_text_close %}
+            <span class="t-16">{{ block.settings.menu_text_close }}</span>
+          {% endif %}
+        </button>
+      </div>
       <nav
         class="menu-drawer__navigation"
         style="
@@ -178,6 +188,7 @@
                   >
                     <span class="menu-drawer__menu-item-text">{{ link.title | escape }}</span>
                   </a>
+
                   {% liquid
                     assign render_link_image = false
                     if block.settings.menu_style == 'collection_images'
@@ -228,6 +239,18 @@
                     {% endif %}
                   >
                     <span class="menu-drawer__menu-item-text">{{ link.title | escape }}</span>
+
+                    <span class="menu-drawer__menu-item-text">
+                      <svg
+                        viewBox="0 0 20 20"
+                        xmlns="http://www.w3.org/2000/svg"
+                        focusable="false"
+                        aria-hidden="true"
+                        class="email-signup__button-icon"
+                      >
+                        {% render 'icon', icon: 'custom-arrow' %}
+                      </svg>
+                    </span>
                   </a>
                 {% endif %}
               </li>
@@ -554,13 +577,57 @@
             assign show_country = false
           endif
         %}
-        {% if data_header_drawer_type == 'mobile-drawer' and show_country or show_language %}
-          {% render 'drawer-localization',
-            show_country: show_country,
-            show_language: show_language,
-            country_style: section.settings.country_selector_style
-          %}
-        {%- endif -%}
+
+        {% if section.settings.handler_login == true %}
+          <div class="utility-links__login-wrapper">
+            <a
+              href="{{ section.settings.handler_login_link }}"
+              class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element focus-inset{% if link.current %} menu-drawer__menu-item--active{% endif %}"
+            >
+              <span class="menu-drawer__menu-item-text">{{ section.settings.handler_login_title | escape }}</span>
+
+              <span class="menu-drawer__menu-item-text">
+                <svg
+                  viewBox="0 0 20 20"
+                  xmlns="http://www.w3.org/2000/svg"
+                  focusable="false"
+                  aria-hidden="true"
+                  class="email-signup__button-icon"
+                > 
+                  {% render 'icon', icon: 'custom-arrow' %}
+                </svg>
+              </span>
+            </a>
+          </div>
+        {% endif %}
+        <div class="utility-links__icon-bar">
+        <div class="icon-bar__icon-wrapper">
+  {% render 'search', style: 'default', class: 'utility-search' %}
+
+    {% if settings.cart_type == 'drawer' and template.name != 'cart' %}
+    {% render 'cart-drawer' %}
+  {% else %}
+    <a
+      href="{{ routes.cart_url }}"
+      class="header-actions__action action__cart"
+      aria-label="{{ 'accessibility.cart' | t }} {{ 'accessibility.cart_count' | t }}: {{ cart.item_count }}"
+    >
+      {% render 'cart-icon-component' %}
+    </a>
+  {% endif %} 
+
+
+          </div>
+
+
+          {% if data_header_drawer_type == 'mobile-drawer' and show_country or show_language %}
+            {% render 'drawer-localization',
+              show_country: show_country,
+              show_language: show_language,
+              country_style: section.settings.country_selector_style
+            %}
+          {%- endif -%}
+        </div>
       </div>
 
       {% liquid

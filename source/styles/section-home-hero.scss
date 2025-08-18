@@ -1,8 +1,11 @@
 .hero__media-layout {
   display: flex;
   gap: 12px;
-      height: calc(100vh - var(--header-height));
-      padding: var(--base-padding-desktop);
+  padding: var(--base-padding-desktop);
+}
+
+.hero__media-layout-full {
+  height: calc(100vh - var(--header-height));
 }
 
 .hero__media-large {
@@ -109,9 +112,12 @@
   }
   .hero__media-swiper {
     .swiper-slide {
-      height: calc(100vh - var(--header-height) - var(--marquee-height));
       position: relative;
     }
+    .swiper-slide-full {
+      height: calc(100vh - var(--header-height));
+    }
+
     .swiper-slide-overlay {
       position: absolute;
       display: flex;

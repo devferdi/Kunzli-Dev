@@ -43,7 +43,7 @@
           "settings": {
             "link": "",
             "open_in_new_tab": false,
-            "custom_class": "footer-row",
+            "custom_class": "group-footer-row",
             "content_direction": "row",
             "vertical_on_mobile": true,
             "horizontal_alignment": "space-between",
@@ -114,7 +114,7 @@
               "settings": {
                 "link": "",
                 "open_in_new_tab": false,
-                "custom_class": "social-link",
+                "custom_class": "group-social-link",
                 "content_direction": "row",
                 "vertical_on_mobile": true,
                 "horizontal_alignment": "center",

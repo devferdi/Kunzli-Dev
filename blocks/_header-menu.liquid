@@ -975,6 +975,18 @@
       "label": "Menu Text",
       "visible_if": "{{ block.settings.menu_icon == false }}"
     },
+     {
+      "type": "checkbox",
+      "id": "menu_icon_close",
+      "label": "Show Close Icon",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "menu_text_close",
+      "label": "Menu Text",
+      "visible_if": "{{ block.settings.menu_icon_close == false }}"
+    },
     {
       "type": "color_scheme",
       "id": "color_scheme_navigation_bar",

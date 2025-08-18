@@ -12,6 +12,7 @@
     {{ section.settings.scroll_margin_top_mobile }}px;
     {% endif %}
   }
+  
 
   @media screen and (min-width: 750px) {
     .section:has(.section-{{ section.id }}) {
@@ -30,7 +31,7 @@
 {% assign block_count = section.blocks.size %}
 
 <div
-  class="hero__media-layout layout-blocks-{{ block_count }} section-{{ section.id }}"
+  class="hero__media-layout layout-blocks-{{ block_count }} section-{{ section.id }} {% if section.settings.full-height-hero == true %}hero__media-layout-full{% endif %}"
   {%- if section.settings.id != blank -%}
     id="{{ section.settings.id }}"
   {%- else -%}
@@ -167,7 +168,7 @@
   <div class="swiper-wrapper">
     {% for block in section.blocks %}
       {% if block.type == 'media_block' %}
-        <div class="swiper-slide base-padding">
+        <div class="swiper-slide base-padding {% if section.settings.full-height-hero == true %}swiper-slide-full{% endif %}">
           {% if block.settings.link != blank %}
             <a
               href="{{ block.settings.link }}"
@@ -308,141 +309,17 @@
     "groups": ["header"]
   },
   "settings": [
-    {
-      "type": "header",
-      "content": "Media 1"
-    },
+    
 
-    {
-      "type": "image_picker",
-      "id": "media_1_image",
-      "label": "t:settings.image"
-    },
-    {
-      "type": "image_picker",
-      "id": "media_1_image_mobile",
-      "label": "Image mobile"
-    },
-    {
-      "type": "textarea",
-      "id": "media_1_text",
-      "label": "Text"
-    },
-    {
-      "type": "textarea",
-      "id": "media_1_text_mobile",
-      "label": "Text mobile (if empty, text above is used)"
-    },
-
-    {
-      "type": "url",
-      "id": "media_1_link",
-      "label": "Link"
-    },
-    {
-      "type": "text",
-      "id": "media_1_button",
-      "label": "Button"
-    },
-    {
-      "type": "checkbox",
-      "id": "media_1_open_in_new_tab",
-      "label": "t:settings.open_new_tab",
-      "default": false
-    },
-    {
-      "type": "header",
-      "content": "Media 2"
-    },
-
-    {
-      "type": "image_picker",
-      "id": "media_2_image",
-      "label": "t:settings.image"
-    },
-    {
-      "type": "image_picker",
-      "id": "media_2_image_mobile",
-      "label": "t:settings.image mobile"
-    },
-    {
-      "type": "text",
-      "id": "media_2_text",
-      "label": "Text"
-    },
-
-    {
-      "type": "url",
-      "id": "media_2_link",
-      "label": "Link"
-    },
-    {
-      "type": "text",
-      "id": "media_2_button",
-      "label": "Button"
-    },
-    {
-      "type": "checkbox",
-      "id": "media_2_open_in_new_tab",
-      "label": "t:settings.open_new_tab",
-      "default": false
-    },
-    {
-      "type": "header",
-      "content": "Media 3"
-    },
-
-    {
-      "type": "image_picker",
-      "id": "media_3_image",
-      "label": "t:settings.image"
-    },
-    {
-      "type": "image_picker",
-      "id": "media_3_image_mobile",
-      "label": "t:settings.image mobile"
-    },
-    {
-      "type": "text",
-      "id": "media_3_text",
-      "label": "Text"
-    },
-
-    {
-      "type": "url",
-      "id": "media_3_link",
-      "label": "Link"
-    },
-    {
-      "type": "text",
-      "id": "media_3_button",
-      "label": "Button"
-    },
-    {
-      "type": "checkbox",
-      "id": "media_3_open_in_new_tab",
-      "label": "t:settings.open_new_tab",
-      "default": false
-    },
-
-    {
-      "type": "header",
-      "content": "t:content.section_link"
-    },
-    {
-      "type": "url",
-      "id": "link",
-      "label": "t:settings.link"
-    },
-    {
-      "type": "checkbox",
-      "id": "open_in_new_tab",
-      "label": "t:settings.open_new_tab",
-      "default": false
-    },
     {
       "type": "header",
       "content": "t:content.layout"
+    },
+     {
+      "type": "checkbox",
+      "id": "full-height-hero",
+      "label": "Full Height",
+      "default": true
     },
     {
       "type": "select",

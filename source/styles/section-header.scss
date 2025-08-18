@@ -33,7 +33,124 @@
       }
       .cart-drawer {
         .svg-wrapper {
-          justify-content: end;
+          justify-content: flex-end;
+        }
+      }
+    }
+  }
+  .header__drawer {
+    min-height: 50px;
+  }
+
+  .menu-drawer {
+    width: 100vw;
+    max-width: 100vw;
+    background-color: var(--clr-red-100);
+    color: #fff;
+
+    .menu-drawer__top {
+      display: flex;
+      flex-direction: row;
+      padding: 15px 30px;
+      justify-content: space-between;
+      border-bottom: 1px solid #fff;
+    }
+    .menu-drawer__close-button {
+      padding: 0;
+      color: #fff;
+    }
+
+    .menu-drawer__menu {
+      padding: 0;
+
+      .menu-drawer__list-item--flat {
+        margin-block-end: 0;
+        padding: 0;
+        border-bottom: 1px solid #fff;
+
+        .menu-drawer__menu-item {
+          padding: 15px 30px;
+          font-size: 1.6rem;
+          line-height: 2.2rem;
+          min-height: 2.2rem;
+          display: flex;
+          justify-content: space-between;
+          width: 100%;
+
+          .menu-drawer__menu-item-text {
+            font-size: 1.6rem;
+            line-height: 2.2rem;
+            color: #fff;
+            text-transform: uppercase;
+          }
+        }
+        .menu-drawer__menu-icon {
+          display: flex;
+          justify-content: flex-end;
+        }
+      }
+    }
+  }
+
+  .menu-drawer__utility-links {
+    margin-block-end: 0;
+    margin-inline-start: 0;
+    padding: 0;
+    border-top: 1px solid #fff;
+    .utility-links__login-wrapper {
+          border-bottom: 1px solid #fff;
+
+      .menu-drawer__menu-item {
+        padding: 15px 30px;
+        font-size: 1.6rem;
+        line-height: 2.2rem;
+        min-height: 2.2rem;
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        .menu-drawer__menu-item-text {
+          font-size: 1.6rem;
+          line-height: 2.2rem;
+          color: #fff;
+          text-transform: uppercase;
+        }
+      }
+
+      .menu-drawer__menu-icon {
+        display: flex;
+        justify-content: flex-end;
+      }
+    }
+
+    .utility-links__icon-bar {
+      padding: 0 30px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+
+      .icon-bar__icon-wrapper {
+        display: flex;
+        flex-direction: row;
+
+        .utility-search {
+          display: block;
+
+          .svg-wrapper {
+            justify-content: start;
+          }
+        }
+
+        .cart-drawer .svg-wrapper {
+          justify-content: start;
+        }
+      }
+
+      .menu-drawer__localization {
+        background-color: transparent;
+
+        .localization-form__select {
+          color: #fff;
         }
       }
     }

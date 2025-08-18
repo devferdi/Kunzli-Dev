@@ -1,4 +1,5 @@
-
+<link rel="stylesheet" href="{{ 'section-product-information.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>{{ 'section-product-information.css' | asset_url | stylesheet_tag }}</noscript>
 
 {% liquid
   if section.settings.desktop_media_position == 'left'
@@ -44,7 +45,7 @@
 
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
 <div
-  class="product-information section section--{{ content_width }} spacing-style color-{{ section.settings.color_scheme }} relative"
+  class="product-information section section--{{ content_width }} spacing-style color-{{ section.settings.color_scheme }} relative {% if section.settings.custom_class %}{{section.settings.custom_class}}{% endif %}"
   style="{% render 'spacing-style', settings: section.settings %} --gap: {{ section.settings.gap }}px;"
 >
   {% if section.settings.desktop_media_position == 'left' and product_has_media %}
@@ -330,6 +331,11 @@
         }
       ],
       "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom Class",
     },
     {
       "type": "checkbox",

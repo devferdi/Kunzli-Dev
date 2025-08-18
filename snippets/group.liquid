@@ -25,7 +25,7 @@
     size-style
     {% if settings.inherit_color_scheme == false %} color-{{ settings.color_scheme }}{% endif %}
     {{ class }}
-    {% if settings.custom_class %} group-{{ settings.custom_class }}{% endif %}
+    {% if settings.custom_class %}{{ settings.custom_class }}{% endif %}
   "
   style="
     {% render 'border-override-custom', settings: block.settings %}

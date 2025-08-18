@@ -53,6 +53,17 @@
       class="header__column header__column--{{ column }}"
       data-testid="header-{{ row }}-{{ column }}"
     >
+      {% if section.settings.handler_login == true and column == 'right' %}
+        <div class="utility-links__login-wrapper hidden--mobile">
+          <a
+            href="{{ section.settings.handler_login_link }}"
+            class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element focus-inset{% if link.current %} menu-drawer__menu-item--active{% endif %}"
+          >
+            <span class="menu-drawer__menu-item-text">{{ section.settings.handler_login_title | escape }}</span>
+          </a>
+        </div>
+      {% endif %}
+
       {% for key in items_array %}
         {% unless key == blank %}
           {% case key %}

@@ -1,0 +1,31 @@
+.custom-default-product-page {
+  .product-information__grid {
+grid-template-columns:
+  minmax(200px, 1fr)
+  2fr !important;
+  }
+
+  .product-details {
+    grid-column: 1 / 2;
+    padding-inline-start: 0 !important;
+ 
+    .product-information-details {
+      .explore-button {
+        padding: 0;
+      }
+
+      .accordion {
+        .details__header {
+          padding-top: calc(var(--base-padding-desktop) / 2);
+          padding-right: var(--base-padding-mobile);
+          padding-bottom: calc(var(--base-padding-desktop) / 2);
+          padding-left: var(--base-padding-mobile);
+        }
+
+        details[open] > summary .icon-custom-arrow {
+          transform: rotate(180deg);
+        }
+      }
+    }
+  }
+}

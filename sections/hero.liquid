@@ -86,10 +86,10 @@
 {% endif %}
        {% if block_1.settings.text_subtext != blank %}
           
-        <span class="t-16 t-md-18 t-medium">
+        <span class="t-16 t-md-18 t-center t-medium">
            
             {{ block_1.settings.text_subtext | escape | newline_to_br }}
-           <span>
+        </span>
 {% endif %}
        
         {% if block_1.settings.button != blank and block_1.settings.link != blank %}
@@ -188,13 +188,14 @@
           {% endif %}
         </h2>
           
-        <span class="t-16 t-md-18 t-medium">
+        <span class="t-16 t-md-18 t-center t-medium">
            
  {% if block.settings.text_subtext_mobile != blank %}
             {{ block.settings.text_subtext_mobile | escape | newline_to_br }}
           {% else %}
             {{ block.settings.text_subtext | escape | newline_to_br }}
-          {% endif %}           <span>
+          {% endif %}        
+        </span>
 
         {% if block.settings.button != blank and block.settings.link != blank %}
           {% render 'explore-button',

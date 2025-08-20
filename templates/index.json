@@ -579,7 +579,6 @@
         "grid_mode": "custom",
         "grid_rows_pattern": "3,2,3",
         "carousel_on_mobile": true,
-        "image_card_carousel": true,
         "max_products": 8,
         "columns": 3,
         "mobile_columns": "1",

@@ -85,7 +85,6 @@
       ],
       "name": "Media Grid",
       "settings": {
-        "full-height-hero": true,
         "content_direction": "column",
         "vertical_on_mobile": true,
         "horizontal_alignment": "flex-start",

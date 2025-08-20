@@ -13,6 +13,24 @@
 {% endcapture %}
 {% assign product_card_size = product_card_size | strip %}
 
+{% if section.settings.row_banners_enabled and section.settings.row_banner %}
+  {% assign rb = section.settings.row_banner %}
+  <script type="application/json" id="row-banners-config-{{ section.id }}">
+    [
+      {% assign comma = '' %}
+      {% if rb.image_1 %}{{ comma }}"{{ rb.image_1 | image_url: width: 1600 }}"{% assign comma = ',' %}{% endif %}
+      {% if rb.image_2 %}{{ comma }}"{{ rb.image_2 | image_url: width: 1600 }}"{% assign comma = ',' %}{% endif %}
+      {% if rb.image_3 %}{{ comma }}"{{ rb.image_3 | image_url: width: 1600 }}"{% assign comma = ',' %}{% endif %}
+      {% if rb.image_4 %}{{ comma }}"{{ rb.image_4 | image_url: width: 1600 }}"{% assign comma = ',' %}{% endif %}
+      {% if rb.image_5 %}{{ comma }}"{{ rb.image_5 | image_url: width: 1600 }}"{% assign comma = ',' %}{% endif %}
+    ]
+  </script>
+  <script src="{{ 'section-main-collection.js' | asset_url }}" defer></script>
+{% endif %}
+
+
+
+
 {% style %}
   @media (min-width: 750px) {
     {% case section.settings.layout_type %}
@@ -45,12 +63,18 @@
 
     /* This logic helps prevent displaying one column for an large or extra-large product card size on a small screen. We want it to display at least two columns. */
     {% case section.settings.product_card_size %}
-      {% when 'extra-large' or 'large' %}
-        @container product-grid (max-width: calc({{ product_card_size }} * 3 + {{ section.settings.columns_gap_horizontal }}px * 2)) {
-          .product-grid--{{ section.id }}:is(.product-grid--grid) {
-            --product-grid-columns-desktop: repeat(2, 1fr);
-          }
-        }
+       {% when 'large' %}
+    @container product-grid (max-width: calc({{ product_card_size }} * 4 + {{ section.settings.columns_gap_horizontal }}px * 3)) {
+      .product-grid--{{ section.id }}:is(.product-grid--grid) {
+        --product-grid-columns-desktop: repeat(3, 1fr);
+      }
+    }
+  {% when 'extra-large' %}
+    @container product-grid (max-width: calc({{ product_card_size }} * 3 + {{ section.settings.columns_gap_horizontal }}px * 2)) {
+      .product-grid--{{ section.id }}:is(.product-grid--grid) {
+        --product-grid-columns-desktop: repeat(2, 1fr);
+      }
+    }
     {% endcase %}
 
     /* When zoomed out, fit as many 100px-wide columns as possible */
@@ -79,6 +103,7 @@
     {%- if section.settings.product_grid_width == 'full-width' %} collection-wrapper--full-width{% endif %}
     {%- if section.settings.full_width_on_mobile == true %} collection-wrapper--full-width-on-mobile{% endif %}
     spacing-style
+    {%- if section.settings.grid_custom == true %} collection-grid--custom {% endif %}
   "
 
   style="
@@ -113,16 +138,23 @@
       {% if title %}
         <h4 class="main-collection-grid__title">{{ title }}</h4>
       {% endif %}
-      <ul
-        class="product-grid product-grid--{{ section.id }} product-grid--{{ section.settings.layout_type }} {% if section.settings.mobile_product_card_size == 'large' %} product-grid-mobile--large{% endif %}"
-        product-grid-view="default"
-        ref="grid"
-        role="list"
-        data-last-page="{{ paginate.pages }}"
-        data-product-card-size="{{ section.settings.product_card_size }}"
-      >
-        {{ children }}
-      </ul>
+     <ul
+  class="product-grid product-grid--{{ section.id }} product-grid--{{ section.settings.layout_type }} {% if section.settings.mobile_product_card_size == 'large' %} product-grid-mobile--large{% endif %}"
+  product-grid-view="default"
+  ref="grid"
+  role="list"
+  data-last-page="{{ paginate.pages }}"
+  data-product-card-size="{{ section.settings.product_card_size }}"
+  {% if section.settings.row_banners_enabled and section.settings.row_banner %}
+    data-row-banners="true"
+    data-section-id="{{ section.id }}"
+  {% endif %}
+>
+  {{ children }}
+</ul>
+
+
+
       <span ref="viewMoreNext"></span>
     {% endif %}
   </div>

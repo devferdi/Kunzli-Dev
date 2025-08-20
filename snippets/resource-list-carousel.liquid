@@ -45,15 +45,34 @@
     --slide-width-max: {{ slide_width_max | default: '300px' }};
   "
 >
-  {% render 'slideshow',
-    ref: slideshow_ref,
-    class: 'resource-list__carousel',
-    slides: slides,
-    slideshow_arrows: slideshow_arrows,
-    auto_hide_controls: false,
-    infinite: false,
-    initial_slide: 0,
-    slide_count: slide_count,
-    slideshow_gutters: slideshow_gutters
-  %}
+
+  {% capture controls %}
+  {%- render 'slideshow-controls',
+    style: 'dots',                # or settings.slideshow_controls_style if you expose it
+    autoplay: false,
+    item_count: slide_count,
+    show_arrows: false,           # arrows are already passed separately
+    arrows_on_media: false,
+    controls_on_media: true,
+    pagination_position: 'center',
+    icon_style: settings.icons_style
+  -%}
+{% endcapture %}
+
+{% render 'slideshow',
+  ref: slideshow_ref,
+  class: 'resource-list__carousel',
+  slides: slides,
+  slideshow_arrows: slideshow_arrows,
+  controls: controls,            
+  auto_hide_controls: false,
+  infinite: false,
+  initial_slide: 0,
+  slide_count: slide_count,
+  slideshow_gutters: slideshow_gutters,
+          container_class: 'angled-slideshow',
+
+%}
+
+
 </div>

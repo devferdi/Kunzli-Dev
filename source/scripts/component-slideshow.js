@@ -1,110 +1,109 @@
 (() => {
-  const INIT_FLAG = "hoverPreviewBound";
+  const CONTAINER = ".resource-list";
+  const CARD = ".custom-collection-card";
+  const MOBILE_MQ = "(max-width: 749px)";
 
-  const initSlideshow = (root) => {
-    if (!root || root.dataset[INIT_FLAG]) return;
-    const card = root.closest(".card-gallery");
-    if (!card || !card.hasAttribute("data-hover-preview")) return;
+  const isMobile = () => window.matchMedia(MOBILE_MQ).matches;
 
-    root.dataset[INIT_FLAG] = "1";
-
-    const scroller = root.querySelector('[ref="scroller"]');
-    if (!scroller) return;
-
-    const slides = Array.from(scroller.children || []);
-    const bullets = root.querySelectorAll(".slideshow-bullet");
-
-    let currentIndex = 0;
-    let restoreIndex = null;
-    let hovering = false;
-
-    const goToIndex = (idx) => {
-      if (typeof root.goTo === "function") {
-        root.goTo(idx);
-        return;
-      }
-      const slide = slides[idx];
-      if (!slide) return;
-      scroller.scrollTo({ left: slide.offsetLeft, behavior: "smooth" });
+  const rafThrottle = (fn) => {
+    let ticking = false;
+    return (...args) => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        fn(...args);
+        ticking = false;
+      });
     };
-
-    const setActive = (idx) => {
-      bullets.forEach((b, i) => b.classList.toggle("is-active", i === idx));
-    };
-
-    if (slides.length) {
-      const io = new IntersectionObserver(
-        (entries) => {
-          const visible = entries
-            .filter((en) => en.isIntersecting)
-            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-          if (!visible) return;
-          currentIndex = slides.indexOf(visible.target);
-          setActive(currentIndex);
-          if (hovering && currentIndex !== 1) {
-            restoreIndex = currentIndex;
-          }
-        },
-        { root: scroller, threshold: [0.6] }
-      );
-      slides.forEach((slide) => io.observe(slide));
-    }
-
-    root.addEventListener("click", (e) => {
-      const btn = e.target.closest(".slideshow-bullet");
-      if (!btn) return;
-      e.preventDefault();
-      e.stopPropagation();
-      const idx = parseInt(btn.dataset.index || "0", 10);
-      goToIndex(idx);
-    });
-
-    card.addEventListener("pointerenter", () => {
-      hovering = true;
-      restoreIndex = currentIndex;
-      if (slides.length > 1 && currentIndex === 0) {
-        goToIndex(1);
-      }
-    });
-
-    card.addEventListener("pointerleave", () => {
-      hovering = false;
-      if (restoreIndex != null && restoreIndex !== currentIndex) {
-        goToIndex(restoreIndex);
-      } else if (currentIndex === 1 && restoreIndex === 0) {
-        goToIndex(0);
-      }
-      restoreIndex = null;
-    });
   };
 
-  const scan = (scope = document) => {
-    scope
-      .querySelectorAll(".card-gallery[data-hover-preview] slideshow-component")
-      .forEach(initSlideshow);
-  };
-
-  // Run after DOM is parsed (works with <script defer>)
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => scan());
-  } else {
-    scan();
+  function findContainers() {
+    return Array.from(document.querySelectorAll(CONTAINER)).filter((el) =>
+      el.querySelector(CARD)
+    ); // only those that actually contain cards
   }
 
-  // Re-scan for dynamically added sections (e.g., Shopify theme editor)
-  const mo = new MutationObserver((muts) => {
-    for (const m of muts) {
-      m.addedNodes.forEach((n) => {
-        if (n.nodeType !== 1) return;
-        if (
-          n.matches?.(".card-gallery[data-hover-preview] slideshow-component")
-        ) {
-          initSlideshow(n);
-        } else {
-          scan(n);
-        }
-      });
+  function activateCenteredCard(root) {
+    const cards = Array.from(root.querySelectorAll(CARD)).filter(
+      (el) => el.offsetParent !== null
+    );
+    if (!cards.length) return;
+
+    if (!isMobile()) {
+      // cleanup on desktop
+      cards.forEach((c) => c.classList.remove("is-active"));
+      return;
     }
-  });
-  mo.observe(document.documentElement, { childList: true, subtree: true });
+
+    const midY = window.innerHeight / 2; // adjust if you have a sticky header
+    let best = null,
+      bestDist = Infinity;
+
+    for (const card of cards) {
+      const r = card.getBoundingClientRect();
+      const center = r.top + r.height / 2;
+      const dist = Math.abs(center - midY);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = card;
+      }
+    }
+
+    cards.forEach((c) => c.classList.toggle("is-active", c === best));
+  }
+
+  function getScrollParents(el) {
+    const parents = [];
+    let node = el.parentElement;
+    while (node && node !== document.body) {
+      const style = getComputedStyle(node);
+      const oy = style.overflowY;
+      const ox = style.overflowX;
+      if (/(auto|scroll|overlay)/.test(oy) || /(auto|scroll|overlay)/.test(ox))
+        parents.push(node);
+      node = node.parentElement;
+    }
+    return parents;
+  }
+
+  function initContainer(root) {
+    const tick = rafThrottle(() => activateCenteredCard(root));
+
+    // initial
+    tick();
+
+    // page scroll (capture = true so we hear nested scrolls too)
+    document.addEventListener("scroll", tick, { passive: true, capture: true });
+
+    // attach to any actual scrollable parents just in case
+    getScrollParents(root).forEach((p) =>
+      p.addEventListener("scroll", tick, { passive: true })
+    );
+
+    window.addEventListener("resize", tick);
+    window.addEventListener("orientationchange", tick);
+
+    // re-run as images load
+    root.addEventListener(
+      "load",
+      (e) => {
+        if (e.target && e.target.tagName === "IMG") tick();
+      },
+      true
+    );
+
+    // layout changes
+    const ro = new ResizeObserver(tick);
+    ro.observe(root);
+  }
+
+  function init() {
+    findContainers().forEach(initContainer);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
 })();

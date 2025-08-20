@@ -439,6 +439,11 @@
       "default": 100,
       "visible_if": "{{ block.settings.border != 'none' }}"
     },
+    
+        { "type": "checkbox", "id": "border_top",    "label": "Border top",    "default": true, "visible_if": "{{ block.settings.border != 'none' }}" },
+{ "type": "checkbox", "id": "border_right",  "label": "Border right",  "default": true, "visible_if": "{{ block.settings.border != 'none' }}"  },
+{ "type": "checkbox", "id": "border_bottom", "label": "Border bottom", "default": true, "visible_if": "{{ block.settings.border != 'none' }}"  },
+{ "type": "checkbox", "id": "border_left",   "label": "Border left",   "default": true, "visible_if": "{{ block.settings.border != 'none' }}"  },
     {
       "type": "range",
       "id": "border_radius",

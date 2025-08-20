@@ -58,21 +58,7 @@
         "media_block_LxLFxw"
       ],
       "settings": {
-        "media_1_text": "Unsere neuen Sneaker – sportlich, hochwertig, echt Künzli.",
-        "media_1_text_mobile": "Unsere neuen Sneaker – sportlich, hochwertig, echt Künzli.",
-        "media_1_link": "shopify://collections",
-        "media_1_button": "test button",
-        "media_1_open_in_new_tab": true,
-        "media_2_text": "",
-        "media_2_link": "",
-        "media_2_button": "",
-        "media_2_open_in_new_tab": false,
-        "media_3_text": "",
-        "media_3_link": "",
-        "media_3_button": "",
-        "media_3_open_in_new_tab": false,
-        "link": "",
-        "open_in_new_tab": false,
+        "full_height_hero": true,
         "content_direction": "row",
         "vertical_on_mobile": true,
         "horizontal_alignment": "space-between",
@@ -374,6 +360,10 @@
             "border": "solid",
             "border_width": 1,
             "border_opacity": 100,
+            "border_top": true,
+            "border_right": false,
+            "border_bottom": true,
+            "border_left": false,
             "border_radius": 0,
             "padding-block-start": 10,
             "padding-block-end": 10,
@@ -584,11 +574,12 @@
         }
       },
       "settings": {
-        "collection": "all",
+        "collection": "sneaker",
         "layout_type": "grid",
         "grid_mode": "custom",
         "grid_rows_pattern": "3,2,3",
-        "carousel_on_mobile": false,
+        "carousel_on_mobile": true,
+        "image_card_carousel": true,
         "max_products": 8,
         "columns": 3,
         "mobile_columns": "1",
@@ -1142,17 +1133,6 @@
         "padding-block-end": 0
       }
     },
-    "reviews_slideshow_cm6Awj": {
-      "type": "reviews-slideshow",
-      "name": "Reviews slideshow",
-      "settings": {
-        "definition_handle": "reviews",
-        "only_published": false,
-        "sort_by": "created_at",
-        "sort_dir": "asc",
-        "limit": 12
-      }
-    },
     "slideshow_gzDA8P": {
       "type": "slideshow",
       "blocks": {
@@ -1343,7 +1323,6 @@
     "marquee_NTDzgk",
     "section_yrXTB4",
     "collection_list_ExAGgp",
-    "reviews_slideshow_cm6Awj",
     "slideshow_gzDA8P"
   ]
 }

@@ -120,6 +120,7 @@
     resource-list
     resource-list--grid
     {% if grid_mode == 'custom' %} grid--custom {% endif %}
+     {% if section.settings.carousel_on_mobile and section.settings.layout_type != 'carousel' %} hidden--mobile {% endif %}
   "
 >
   {% if grid_mode == 'custom' %}
@@ -173,6 +174,8 @@
         resource-list
         hidden--desktop
         force-full-width
+    {% if grid_mode == 'custom' %} grid--custom-mobile {% endif %} 
+
       "
       style="
         --resource-list-column-gap-desktop: {{ mobile_carousel_gap }}px;
@@ -274,6 +277,16 @@
       "default": false,
       "visible_if": "{{ section.settings.layout_type != 'carousel' }}"
     },
+    
+     {
+      "type": "checkbox",
+      "id": "image_card_carousel",
+      "label": "Show Slideshow on Pictures inside Carousel",
+      "default": true,
+            "visible_if": "{{ section.settings.carousel_on_mobile }}"
+
+    },
+
     {
       "type": "range",
       "id": "max_products",

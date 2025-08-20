@@ -1,4 +1,6 @@
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<link rel="stylesheet" href="{{ 'component-slideshow.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>{{ 'component-slideshow.css' | asset_url | stylesheet_tag }}</noscript>
+<script src="{{ 'component-slideshow.js' | asset_url }}" defer></script>
 
 {%- style -%}
   .section:has(.section-{{ section.id }}) {
@@ -31,7 +33,7 @@
 {% assign block_count = section.blocks.size %}
 
 <div
-  class="hero__media-layout layout-blocks-{{ block_count }} section-{{ section.id }} {% if section.settings.full-height-hero == true %}hero__media-layout-full{% endif %}"
+  class="hero__media-layout layout-blocks-{{ block_count }} section-{{ section.id }} {% if section.settings.full_height_hero == true %}hero__media-layout-full{% endif %}"
   {%- if section.settings.id != blank -%}
     id="{{ section.settings.id }}"
   {%- else -%}
@@ -67,15 +69,7 @@
     {% assign block_3 = section.blocks[2] %}
 
     <div class="hero__media-large">
-      {% if block_1.settings.link != blank %}
-        <a
-          href="{{ block_1.settings.link }}"
-          class="media-block__link"
-          {% if block_1.settings.open_in_new_tab %}
-            target="_blank" rel="noopener"
-          {% endif %}
-        >
-      {% endif %}
+
       <img
         src="{{ block_1.settings.image | image_url: width: 1920 }}"
         alt="{{ block_1.settings.image.alt | escape }}"
@@ -102,9 +96,7 @@
         {% endif %}
       </div>
 
-      {% if block_1.settings.link != blank %}
-        </a>
-      {% endif %}
+    
     </div>
 
     <div class="hero__media-small-column">
@@ -164,77 +156,88 @@
   {% endif %}
 </div>
 
-<div class="swiper hero__media-swiper">
-  <div class="swiper-wrapper">
-    {% for block in section.blocks %}
-      {% if block.type == 'media_block' %}
-        <div class="swiper-slide base-padding {% if section.settings.full-height-hero == true %}swiper-slide-full{% endif %}">
-          {% if block.settings.link != blank %}
-            <a
-              href="{{ block.settings.link }}"
-              class="media-block__link"
-              {% if block.settings.open_in_new_tab %}
-                target="_blank" rel="noopener"
-              {% endif %}
-            >
-          {% endif %}
+{%- assign hero_blocks = section.blocks | where: 'type', 'media_block' -%}
+{%- assign hero_slide_count = hero_blocks.size -%}
 
-          {% if block.settings.image_mobile %}
-            <img
-              src="{{ block.settings.image_mobile | image_url: width: 960 }}"
-              alt="{{ block.settings.image_mobile.alt | escape }}"
-              class="hero__image"
-            >
-          {% else %}
-            <img
-              src="{{ block.settings.image | image_url: width: 960 }}"
-              alt="{{ block.settings.image.alt | escape }}"
-              class="hero__image"
-            >
-          {% endif %}
+{%- comment -%} Build slides {%- endcomment -%}
+{% capture hero_slides %}
+  {% for block in hero_blocks %}
 
-          <div class="swiper-slide-overlay" style="bottom: {{ block.settings.overlay_top_offset_mobile }}vh;">
-            <h2 class="h-25 h-md-36 t-center t-semi-bold">
-              {% if block.settings.text_mobile != blank %}
-                {{ block.settings.text_mobile | escape | newline_to_br }}
-              {% else %}
-                {{ block.settings.text | escape | newline_to_br }}
-              {% endif %}
-            </h2>
-
-            {% if block.settings.button != blank and block.settings.link != blank %}
-              {%
-                render 'explore-button',
-                href: block.settings.link,
-                text: block.settings.button,
-                target: block.settings.open_in_new_tab | default: false | and: '_blank',
-                bg_color: 'rgba(255, 255, 255, 0.6)'
-              %}
-            {% endif %}
-          </div>
-
-          {% if block.settings.link != blank %}
-            </a>
-          {% endif %}
-        </div>
+    {% capture slide_content %}
+      {% if block.settings.link != blank %}
+        <a href="{{ block.settings.link }}" class="media-block__link" {% if block.settings.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}>
       {% endif %}
-    {% endfor %}
-  </div>
-  <div class="swiper-pagination"></div>
-</div>
 
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    new Swiper('.hero__media-swiper', {
-      slidesPerView: 1,
-      loop: true,
-      pagination: {
-        el: '.swiper-pagination',
-        clickable: true,
-      },
-    });
-  });
-</script>
+      {% if block.settings.image_mobile %}
+        <img src="{{ block.settings.image_mobile | image_url: width: 960 }}" alt="{{ block.settings.image_mobile.alt | escape }}" class="hero__image" loading="lazy">
+      {% else %}
+        <img src="{{ block.settings.image | image_url: width: 960 }}" alt="{{ block.settings.image.alt | escape }}" class="hero__image" loading="lazy">
+      {% endif %}
+
+      <div class="swiper-slide-overlay" style="bottom: {{ block.settings.overlay_top_offset_mobile }}vh;">
+        <h2 class="h-25 h-md-36 t-center t-semi-bold">
+          {% if block.settings.text_mobile != blank %}
+            {{ block.settings.text_mobile | escape | newline_to_br }}
+          {% else %}
+            {{ block.settings.text | escape | newline_to_br }}
+          {% endif %}
+        </h2>
+
+        {% if block.settings.button != blank and block.settings.link != blank %}
+          {% render 'explore-button',
+            href: block.settings.link,
+            text: block.settings.button,
+            target: block.settings.open_in_new_tab | default: false | and: '_blank',
+            bg_color: 'rgba(255, 255, 255, 0.6)' %}
+        {% endif %}
+      </div>
+
+      {% if block.settings.link != blank %}
+        </a>
+      {% endif %}
+    {% endcapture %}
+{%- assign slide_classes = 'base-padding' -%}
+{%- if section.settings.full_height_hero -%}
+  {%- assign slide_classes = slide_classes | append: ' swiper-slide-full' -%}
+{%- endif -%}
+
+{% render 'slideshow-slide',
+  index: forloop.index0,
+  children: slide_content,
+  class: slide_classes
+%}
+
+  {% endfor %}
+{% endcapture %}
+
+
+{%- comment -%} Dots/pagination (same control type as your working slideshow) {%- endcomment -%}
+{% capture hero_controls %}
+  {%- render 'slideshow-controls',
+    style: 'dots',
+    autoplay: false,
+    item_count: hero_slide_count,
+    show_arrows: false,
+    arrows_on_media: false,
+    controls_on_media: true,
+    pagination_position: 'center',
+    icon_style: 'arrow'
+  -%}
+{% endcapture %}
+
+<div class="hero__media-slideshow hidden--desktop">
+  {% render 'slideshow',
+    ref: 'heroMobile',
+    class: 'hero__media-slideshow',
+    slides: hero_slides,
+    controls: hero_controls,
+    show_arrows: false,
+    auto_hide_controls: false,
+    infinite: true,
+    initial_slide: 0,
+    slide_count: hero_slide_count
+  %}
+</div>
 
 {% schema %}
 {
@@ -317,7 +320,7 @@
     },
      {
       "type": "checkbox",
-      "id": "full-height-hero",
+      "id": "full_height_hero",
       "label": "Full Height",
       "default": true
     },

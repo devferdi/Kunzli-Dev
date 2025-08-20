@@ -11,7 +11,7 @@
 }
 
 .custom-collection-card:hover {
-  .collection-card__content {
+  .collection-card__content { 
     background-color: transparent !important;
     color: #fff !important;
   }
@@ -28,5 +28,10 @@
 @media screen and (max-width: 749px) {
   .custom-collection-card {
     padding: var(--base-padding-mobile);
+  }
+ 
+   .custom-collection-card.is-active .collection-card__content {
+    background-color: transparent !important;
+    color: #fff !important;
   }
 }

@@ -1,10 +1,11 @@
-
-
 <script
   src="{{ 'results-list.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
+
+<link rel="stylesheet" href="{{ 'section-main-collection.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>{{ 'section-main-collection.css' | asset_url | stylesheet_tag }}</noscript>
 
 {% javascript %}
   const url = new URL(window.location.href);
@@ -44,13 +45,18 @@
     {% paginate collection.products by 24 %}
       {% capture children %}
         {% for product in collection.products %}
-          <li
-            id="{{ section.id }}-{{ product.id }}"
-            class="product-grid__item product-grid__item--{{ forloop.index0 }}"
-            data-page="{{ paginate.current_page }}"
-            data-product-id="{{ product.id }}"
-            ref="cards[]"
-          >
+         {% assign cols_per_row = 3 %}
+<li
+  id="{{ section.id }}-{{ product.id }}"
+  class="product-grid__item product-grid__item--{{ forloop.index0 }}"
+  data-page="{{ paginate.current_page }}"
+  data-product-id="{{ product.id }}"
+  data-row="{{ forloop.index0 | divided_by: cols_per_row | plus: 1 }}"
+  data-col="{{ forloop.index0 | modulo: cols_per_row | plus: 1 }}"
+  ref="cards[]"
+>
+
+
             {% # theme-check-disable %}
             {% content_for 'block', type: '_product-card', id: 'product-card', closest.product: product %}
             {% # theme-check-enable %}
@@ -191,6 +197,20 @@
       "visible_if": "{{ section.settings.layout_type == 'grid' }}"
     },
     {
+      "type": "checkbox",
+      "id": "adaptive_grid",
+      "label": "Adaptive Grid",
+      "default": false,
+      "visible_if": "{{ section.settings.layout_type == 'grid' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "grid_custom",
+      "label": "Custom Grid Design",
+      "default": false,
+      "visible_if": "{{ section.settings.layout_type == 'grid' }}"
+    },
+    {
       "type": "select",
       "id": "mobile_product_card_size",
       "label": "t:settings.mobile_card_size",
@@ -208,6 +228,23 @@
     },
     {
       "type": "header",
+      "content": "Custom Banner"
+    },
+    
+    {
+      "type": "checkbox",
+      "id": "row_banners_enabled",
+      "label": "Row banners on every 2nd row",
+      "default": false,
+    },
+    {
+      "type": "metaobject",
+      "id": "row_banner",
+      "metaobject_type": "row_banner",
+      "label": "Row banner (5 images)",
+    },
+        {
+      "type": "header",
       "content": "t:content.layout"
     },
     {
@@ -224,7 +261,7 @@
           "label": "t:options.full"
         }
       ],
-      "default": "centered"
+      "default": "centered" 
     },
     {
       "type": "checkbox",

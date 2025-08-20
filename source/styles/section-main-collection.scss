@@ -1,0 +1,105 @@
+/* Custom grid mode uses flex container for rows */
+.collection-grid--custom {
+  .product-grid {
+    gap: 1px;
+    border-bottom: 1px solid #000;
+
+   
+    .product-grid__item {
+      padding: var(--base-padding-desktop);
+      background-color: #fff;
+      outline: 1px solid #000;
+    }
+
+    .product-media-container {
+      aspect-ratio: 1;
+    }
+
+    /* default: with angled cuts */
+    .card-gallery {
+      /* your cut sizes as % of 660px */
+      --cut-x: 3.94%; /* 26/660 */
+      --cut-y: 7.73%; /* 51/660 */
+      --cut-x-br: 3.94%;
+      --cut-y-br: 7.73%;
+
+      clip-path: polygon(
+        var(--cut-x) 0,
+        /* top-left cut */ 100% 0,
+        100% calc(100% - var(--cut-y-br)),
+        /* bottom-right cut */ calc(100% - var(--cut-x-br)) 100%,
+        0 100%,
+        0 var(--cut-y)
+      );
+      overflow: hidden;
+      transition: clip-path 0.35s ease, -webkit-clip-path 0.35s ease;
+      will-change: clip-path;
+    }
+
+    /* hover: fade the cuts to a normal square */
+    .card-gallery:hover {
+      --cut-x: 0%;
+      --cut-y: 0%;
+      --cut-x-br: 0%;
+      --cut-y-br: 0%;
+    }
+
+    /* optional: respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .card-gallery {
+        transition: none;
+      }
+    }
+
+    .group-block-content {
+      font-size: 1.8rem;
+      font-weight: 500;
+      gap: 3px;
+      .price {
+        font-size: 1.8rem;
+        font-weight: 500;
+      }
+    }
+
+    .product-grid__card.product-grid__card {
+      gap: 12px;
+    }
+
+
+.product-grid__item--banner {
+    padding: 0;
+   }
+
+  .product-grid__item--banner .product-card--banner {
+  display: block;
+  height: 100%;
+}
+.product-grid__item--banner .product-card__media,
+.product-grid__item--banner .product-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .collection-grid--custom {
+    .resource-list__row {
+      grid-template-columns: var(--resource-list-columns-mobile);
+    }
+    .resource-list__item {
+      padding: var(--base-padding-mobile);
+    }
+
+    .group-block-content {
+      font-size: 1.6rem;
+      font-weight: 500;
+      .price {
+        font-size: 1.6rem;
+        font-weight: 500;
+      }
+    }
+  }
+}

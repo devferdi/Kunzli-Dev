@@ -36,6 +36,11 @@
     }
   }
 
+  slideshow-controls {
+      position: absolute;
+      bottom: 60px;
+    }
+
   slideshow-arrows {
     mix-blend-mode: normal;
 
@@ -75,10 +80,3 @@
   }
 }
 
-@media screen and (min-width: 750px) {
-  .custom-reviews-slideshow {
-    slideshow-controls {
-      display: none;
-    }
-  }
-}

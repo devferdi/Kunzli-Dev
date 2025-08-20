@@ -90,9 +90,9 @@
     --gallery-aspect-ratio: {{ ratio }};
   "
   data-product-id="{{ product.id }}"
-{% if settings.show_second_image_on_hover %}
-  data-hover-preview="true"
-{% endif %}
+  {% if settings.show_second_image_on_hover %}
+    data-hover-preview="true"
+  {% endif %}
 
   {% if settings.transition_to_main_product %}
     data-view-transition-to-main-product
@@ -194,19 +194,49 @@
     {% if hover_behavior == 'none' or settings.product_card_carousel == false %}
       {% assign slideshow_attributes = slideshow_attributes | append: ' disabled="true"' %}
     {% endif %}
+
+    {% assign show_pagination = true %}
+
+    {% if section.settings.image_card_carousel == false %}
+      {% assign show_pagination = false %}
+    {% endif %}
+
+    {%- assign use_controls = false -%}
+    {%- if section.settings.image_card_carousel and all_media.size > 1 -%}
+      {%- assign use_controls = true -%}
+    {%- endif -%}
+
+{%- if use_controls -%}
+  {% capture gallery_controls %}
+    {%- render 'slideshow-controls',
+      style: 'dots',
+      autoplay: false,
+      item_count: all_media.size,
+      show_arrows: false,
+      arrows_on_media: false,
+      controls_on_media: true,
+      pagination_position: 'center',
+      icon_style: 'arrow'
+    -%}
+  {% endcapture %}
+{%- endif -%}
+
+
     <a
       class="contents"
       ref="cardGalleryLink"
       href="{% render 'product-card-variant-url', product: product %}"
       aria-label="{{- product.title -}}"
     >
-      {% render 'slideshow',
+      {%
+        render 'slideshow',
         ref: 'slideshow',
         initial_slide: 0,
         slides: slides,
         slide_count: all_media.size,
         show_arrows: show_arrows,
-          show_pagination: true,
+        controls: gallery_controls,         # ← use ARIA dots
+        show_pagination: false,             # ← turn off bullets (.slideshow-bullet)
         attributes: slideshow_attributes,
         container_class: 'angled-slideshow',
         icon_name: 'custom'

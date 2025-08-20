@@ -44,6 +44,9 @@
 <link rel="stylesheet" href="{{ 'section-collection-list.css' | asset_url }}" media="print" onload="this.media='all'">
 <noscript>{{ 'section-collection-list.css' | asset_url | stylesheet_tag }}</noscript>
 
+<script src="{{ 'component-slideshow.js' | asset_url }}" defer="defer"></script> 
+
+
 
 
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
@@ -109,6 +112,9 @@
     {% if section.settings.layout_type == 'grid' %}
       data-testid="collections-list-grid"
     {% endif %}
+      {% if section.settings.custom_collection_card %}
+    data-mobile-center-hover="true"
+  {% endif %}
   >
     {% case section.settings.layout_type %}
       {% when 'grid' %}
@@ -463,10 +469,10 @@
       "default": 100,
       "visible_if": "{{ section.settings.border != 'none' }}"
     },
-        { "type": "checkbox", "id": "border_top",    "label": "Border top",    "default": true },
-{ "type": "checkbox", "id": "border_right",  "label": "Border right",  "default": true },
-{ "type": "checkbox", "id": "border_bottom", "label": "Border bottom", "default": true },
-{ "type": "checkbox", "id": "border_left",   "label": "Border left",   "default": true },
+        { "type": "checkbox", "id": "border_top",    "label": "Border top",    "default": true, "visible_if": "{{ block.settings.border != 'none' }}"  },
+{ "type": "checkbox", "id": "border_right",  "label": "Border right",  "default": true, "visible_if": "{{ block.settings.border != 'none' }}"  },
+{ "type": "checkbox", "id": "border_bottom", "label": "Border bottom", "default": true, "visible_if": "{{ block.settings.border != 'none' }}"  },
+{ "type": "checkbox", "id": "border_left",   "label": "Border left",   "default": true, "visible_if": "{{ block.settings.border != 'none' }}"  },
     {
       "type": "range",
       "id": "border_radius",

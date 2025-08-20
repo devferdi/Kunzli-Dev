@@ -23,12 +23,11 @@
 .hero__media-small {
   flex: 1;
   overflow: hidden;
-    position: relative;
-
+  position: relative;
 }
 
 .hero__image {
-    min-height: 100%;
+  min-height: 100%;
   object-fit: cover;
   object-position: center;
   display: block;
@@ -70,9 +69,9 @@
 .hero__media-large {
   flex: 2;
   overflow: hidden;
-      .hero-slide-overlay {
-    left: 40px;  
-    }
+  .hero-slide-overlay {
+    left: 40px;
+  }
 }
 
 .hero__media-small-column {
@@ -84,33 +83,30 @@
 
 .hero__media-small {
   flex: 1;
-  overflow: hidden; 
+  overflow: hidden;
 
-      .hero-slide-overlay {
-    left: 19px;  
-    }
+  .hero-slide-overlay {
+    left: 19px;
+  }
 }
- 
-    .hero-slide-overlay {
-      position: absolute;
-      display: flex;
-      flex-direction: column;
-      align-items: left;
-      gap: 20px;
-      width: calc(100% - 2 * (var(--base-padding-desktop) + 40px));
-    }
 
-
-
+.hero-slide-overlay {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  gap: 20px;
+  width: calc(100% - 2 * (var(--base-padding-desktop) + 40px));
+}
 
 @media screen and (max-width: 749px) {
-  .hero__media-layout { 
+  .hero__media-layout {
     display: none;
   }
   .swiper {
     display: block !important;
   }
-  .hero__media-swiper {
+  .hero__media-slideshow {
     .swiper-slide {
       position: relative;
     }
@@ -154,5 +150,39 @@
     .swiper-pagination-bullet-active {
       background-color: #fff;
     }
+
+    slideshow-controls {
+      mix-blend-mode: normal !important;
+      min-height: unset;
+
+      .slideshow-controls__dots {
+        bottom: calc(20px + var(--base-padding-mobile));
+      }
+    }
+  }
+}
+
+
+@media screen and (min-width: 750px) {
+  .hero__media-small:hover {
+
+/* your cut sizes as % of 660px */
+    --cut-x: 3.94%; /* 26/660 */
+    --cut-y: 7.73%; /* 51/660 */
+    --cut-x-br: 3.94%;
+    --cut-y-br: 7.73%;
+
+    clip-path: polygon(
+      var(--cut-x) 0,
+      /* top-left cut */ 100% 0,
+      100% calc(100% - var(--cut-y-br)),
+      /* bottom-right cut */ calc(100% - var(--cut-x-br)) 100%,
+      0 100%,
+      0 var(--cut-y)
+    );
+    overflow: hidden;
+    transition: clip-path 0.35s ease, -webkit-clip-path 0.35s ease;
+    will-change: clip-path;
+
   }
 }

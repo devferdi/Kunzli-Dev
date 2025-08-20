@@ -353,13 +353,46 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "text_ifyikj": {
+              "type": "text",
+              "name": "t:names.text",
+              "settings": {
+                "text": "<p>© 2025 Künzli. Alle Rechte vorbehalten. | Mit 🤍 kreiert by Hux Agency  </p>",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "center",
+                "type_preset": "custom-class",
+                "custom_class": "c-white t-14",
+                "font": "var(--font-body--family)",
+                "font_size": "1.6rem",
+                "font_size_mobile": "1.6rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": true,
+                "background_color": "#dc0c15",
+                "corner_radius": 0,
+                "padding-block-start": 30,
+                "padding-block-end": 30,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0,
+                "padding-block-start_mobile": 200,
+                "padding-block-end_mobile": 20,
+                "padding-inline-start_mobile": 0,
+                "padding-inline-end_mobile": 0
+              },
+              "blocks": {}
             }
           },
           "block_order": [
             "text_6RPPYM",
             "menu_with_submenu_UMUwTy",
             "text_87XX8L",
-            "menu_with_submenu_R686xc"
+            "menu_with_submenu_R686xc",
+            "text_ifyikj"
           ]
         }
       },

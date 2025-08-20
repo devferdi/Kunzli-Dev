@@ -365,47 +365,26 @@
         "padding-inline-end": 0,
         "color_scheme": "scheme-1",
         "padding-block-start": 0,
-        "padding-block-end": 32
+        "padding-block-end": 0
       }
     },
     "section_nedmDT": {
       "type": "section",
       "blocks": {
-        "image_YTp6mU": {
-          "type": "image",
-          "settings": {
-            "link": "",
-            "image_ratio": "square",
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
         "group_brdk9U": {
           "type": "group",
           "settings": {
             "link": "",
             "open_in_new_tab": false,
             "custom_class": "",
-            "content_direction": "column",
+            "content_direction": "row",
             "vertical_on_mobile": true,
-            "horizontal_alignment": "flex-start",
+            "horizontal_alignment": "center",
             "vertical_alignment": "center",
             "align_baseline": false,
             "horizontal_alignment_flex_direction_column": "flex-start",
             "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
+            "gap": 88,
             "width": "custom",
             "custom_width": 100,
             "width_mobile": "fill",
@@ -440,12 +419,12 @@
               "type": "text",
               "name": "t:names.heading",
               "settings": {
-                "text": "<h2>Our signature product.</h2>",
+                "text": "<p>Shoes by Künzli.</p>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
-                "type_preset": "h3",
-                "custom_class": "",
+                "type_preset": "custom-class",
+                "custom_class": "c-white c-50 c-md-60",
                 "font": "var(--font-body--family)",
                 "font_size": "1.6rem",
                 "font_size_mobile": "1.6rem",
@@ -468,15 +447,16 @@
               },
               "blocks": {}
             },
-            "text_cpxPyT": {
+            "text_b8e66V": {
               "type": "text",
+              "name": "t:names.heading",
               "settings": {
-                "text": "<p>Made with care and unconditionally loved by our customers, this signature bestseller exceeds all expectations.</p>",
+                "text": "<p>Since 1927.</p>",
                 "width": "fit-content",
-                "max_width": "narrow",
+                "max_width": "normal",
                 "alignment": "left",
-                "type_preset": "rte",
-                "custom_class": "",
+                "type_preset": "custom-class",
+                "custom_class": "c-white c-50 c-md-60",
                 "font": "var(--font-body--family)",
                 "font_size": "1.6rem",
                 "font_size_mobile": "1.6rem",
@@ -496,33 +476,17 @@
                 "padding-block-end_mobile": 0,
                 "padding-inline-start_mobile": 0,
                 "padding-inline-end_mobile": 0
-              },
-              "blocks": {}
-            },
-            "button_ykzfp4": {
-              "type": "button",
-              "settings": {
-                "label": "Shop now",
-                "link": "shopify://collections/all",
-                "open_in_new_tab": false,
-                "style_class": "button",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
               },
               "blocks": {}
             }
           },
           "block_order": [
             "text_KUwRbx",
-            "text_cpxPyT",
-            "button_ykzfp4"
+            "text_b8e66V"
           ]
         }
       },
       "block_order": [
-        "image_YTp6mU",
         "group_brdk9U"
       ],
       "name": "t:names.image_with_text",
@@ -556,8 +520,8 @@
         "overlay_color": "#00000026",
         "overlay_style": "solid",
         "gradient_direction": "to top",
-        "padding-block-start": 40,
-        "padding-block-end": 40,
+        "padding-block-start": 0,
+        "padding-block-end": 0,
         "id": "",
         "use_default_scroll_margin_top": true,
         "scroll_margin_top_mobile": 0,

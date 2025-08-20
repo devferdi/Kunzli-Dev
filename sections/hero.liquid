@@ -77,14 +77,21 @@
         loading="lazy"
       >
       <div class="hero-slide-overlay" style="top: {{ block_1.settings.overlay_top_offset }}%;">
+       {% if block_1.settings.text != blank %}
+          
         <h2 class="h-25 h-md-36 t-semi-bold">
-          {% if block_1.settings.text_mobile != blank %}
-            {{ block_1.settings.text_mobile | escape | newline_to_br }}
-          {% else %}
+           
             {{ block_1.settings.text | escape | newline_to_br }}
-          {% endif %}
-        </h2>
-
+           </h2>
+{% endif %}
+       {% if block_1.settings.text_subtext != blank %}
+          
+        <span class="t-16 t-md-18 t-medium">
+           
+            {{ block_1.settings.text_subtext | escape | newline_to_br }}
+           <span>
+{% endif %}
+       
         {% if block_1.settings.button != blank and block_1.settings.link != blank %}
           {%
             render 'explore-button',
@@ -180,6 +187,14 @@
             {{ block.settings.text | escape | newline_to_br }}
           {% endif %}
         </h2>
+          
+        <span class="t-16 t-md-18 t-medium">
+           
+ {% if block.settings.text_subtext_mobile != blank %}
+            {{ block.settings.text_subtext_mobile | escape | newline_to_br }}
+          {% else %}
+            {{ block.settings.text_subtext | escape | newline_to_br }}
+          {% endif %}           <span>
 
         {% if block.settings.button != blank and block.settings.link != blank %}
           {% render 'explore-button',
@@ -259,6 +274,11 @@
           "id": "text",
           "label": "Text"
         },
+         {
+          "type": "textarea",
+          "id": "text_subtext",
+          "label": "Text Subtitle (optional)"
+        },
         {
           "type": "range",
           "id": "overlay_top_offset",
@@ -273,6 +293,11 @@
           "type": "textarea",
           "id": "text_mobile",
           "label": "Text mobile (optional)"
+        },
+         {
+          "type": "textarea",
+          "id": "text_subtext_mobile",
+          "label": "Text Subtitle mobile (optional)"
         },
         {
           "type": "range",

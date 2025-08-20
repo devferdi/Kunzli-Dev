@@ -130,7 +130,7 @@
         "media_block_BJcXMr": {
           "type": "media_block",
           "settings": {
-            "image": "shopify://shop_images/Rectangle_6217_bba4bc5e-662a-431b-981c-4dcd8dde101e.png",
+            "image": "{{ collection.metafields.custom.hero_image.value }}",
             "text": "",
             "overlay_top_offset": 75,
             "text_mobile": "",

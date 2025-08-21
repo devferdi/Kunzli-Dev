@@ -132,9 +132,11 @@
           "settings": {
             "image": "{{ collection.metafields.custom.hero_image.value }}",
             "text": "",
-            "overlay_top_offset": 75,
+            "text_subtext": "",
+            "overlay_bottom_offset": 40,
             "text_mobile": "",
-            "overlay_top_offset_mobile": 10,
+            "text_subtext_mobile": "",
+            "overlay_bottom_offset_mobile": 90,
             "link": "",
             "button": "",
             "open_in_new_tab": false
@@ -491,7 +493,7 @@
       ],
       "name": "t:names.image_with_text",
       "settings": {
-        "custom_class": "full-width-image",
+        "custom_class": "full-width-image-content",
         "content_direction": "row",
         "vertical_on_mobile": true,
         "horizontal_alignment": "center",

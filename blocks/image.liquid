@@ -18,7 +18,7 @@
 %}
 
 {% capture class %}
-  image-block image-block--{{ block.id }} image-block--height-{{ block.settings.height }} spacing-style size-style
+  image-block image-block--{{ block.id }} image-block--height-{{ block.settings.height }} spacing-style size-style {{ block.settings.custom_class }}
 {% endcapture %}
 
 {% capture style %}
@@ -123,6 +123,8 @@
       "id": "link",
       "label": "t:settings.link"
     },
+        { "type": "text", "id": "custom_class", "label": "Custom Class" },
+
     {
       "type": "header",
       "content": "t:content.size"

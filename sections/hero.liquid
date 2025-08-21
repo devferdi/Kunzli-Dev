@@ -76,7 +76,7 @@
         class="hero__image"
         loading="lazy"
       >
-      <div class="hero-slide-overlay" style="top: {{ block_1.settings.overlay_top_offset }}%;">
+      <div class="hero-slide-overlay" style="bottom: {{ block_1.settings.overlay_bottom_offset }}px;">
        {% if block_1.settings.text != blank %}
           
         <h2 class="h-25 h-md-36 t-semi-bold">
@@ -86,7 +86,7 @@
 {% endif %}
        {% if block_1.settings.text_subtext != blank %}
           
-        <span class="t-16 t-md-18 t-center t-medium">
+        <span class="t-16 t-md-18 t-medium">
            
             {{ block_1.settings.text_subtext | escape | newline_to_br }}
         </span>
@@ -123,7 +123,7 @@
           class="hero__image"
           loading="lazy"
         >
-        <div class="hero-slide-overlay" style="top: {{ block_2.settings.overlay_top_offset }}%;">
+        <div class="hero-slide-overlay" style="bottom: {{ block_2.settings.overlay_bottom_offset }}px;">
           <h2 class="h-md-18 t-semi-bold">
             {{ block_2.settings.text | escape | newline_to_br }}
           </h2>
@@ -149,7 +149,7 @@
           class="hero__image"
           loading="lazy"
         >
-        <div class="hero-slide-overlay" style="top: {{ block_3.settings.overlay_top_offset }}%;">
+        <div class="hero-slide-overlay" style="bottom: {{ block_3.settings.overlay_bottom_offset }}px;">
           <h2 class="h-md-18 t-semi-bold">
             {{ block_3.settings.text | escape | newline_to_br }}
           </h2>
@@ -179,7 +179,7 @@
         <img src="{{ block.settings.image | image_url: width: 960 }}" alt="{{ block.settings.image.alt | escape }}" class="hero__image" loading="lazy">
       {% endif %}
 
-      <div class="swiper-slide-overlay" style="bottom: {{ block.settings.overlay_top_offset_mobile }}vh;">
+      <div class="swiper-slide-overlay" style="bottom: {{ block.settings.overlay_bottom_offset_mobile }}px;">
         <h2 class="h-25 h-md-36 t-center t-semi-bold">
           {% if block.settings.text_mobile != blank %}
             {{ block.settings.text_mobile | escape | newline_to_br }}
@@ -282,13 +282,13 @@
         },
         {
           "type": "range",
-          "id": "overlay_top_offset",
-          "label": "Text vertical position (Top offset in %)",
+          "id": "overlay_bottom_offset",
+          "label": "Text vertical position (Bottom offset)",
           "min": 0,
           "max": 100,
           "step": 1,
-          "unit": "%",
-          "default": 75
+          "unit": "px",
+          "default": 40
         },
         {
           "type": "textarea",
@@ -302,13 +302,13 @@
         },
         {
           "type": "range",
-          "id": "overlay_top_offset_mobile",
-          "label": "Text vertical position mobile (Bottom offset in %)",
+          "id": "overlay_bottom_offset_mobile",
+          "label": "Text vertical position mobile (Bottom offset)",
           "min": 0,
           "max": 100,
           "step": 1,
-          "unit": "%",
-          "default": 10
+          "unit": "px",
+          "default": 90
         },
         {
           "type": "url",

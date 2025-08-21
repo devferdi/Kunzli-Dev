@@ -1,0 +1,40 @@
+.custom-slideshow-block {
+  padding: var(--base-padding-desktop);
+  align-content: center;
+
+  slideshow-component {
+    height: 100%;
+    slideshow-container {
+      display: flex;
+      height: 100%;
+      align-items: center;
+      slideshow-arrows {
+        mix-blend-mode: normal;
+        align-items: end;
+        justify-content: end;
+        gap: 15px;
+
+        .slideshow-control--style-arrows_custom {
+          display: block;
+          opacity: 1;
+          color: #000;
+          animation: none !important;
+          padding: 0;
+          min-height: fit-content;
+
+          .svg-wrapper {
+            height: 30px;
+            width: 30px;
+            svg {
+              height: 30px;
+              width: 30px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 749px) {
+}

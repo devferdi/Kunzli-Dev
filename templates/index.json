@@ -17,9 +17,11 @@
           "settings": {
             "image": "shopify://shop_images/PhotoPlatzhalter_1.png",
             "text": "Unsere neuen Sneaker – sportlich, hochwertig, echt Künzli.",
-            "overlay_top_offset": 75,
+            "text_subtext": "",
+            "overlay_bottom_offset": 40,
             "text_mobile": "Unsere neuen Sneaker – sportlich, hochwertig, echt Künzli.",
-            "overlay_top_offset_mobile": 10,
+            "text_subtext_mobile": "",
+            "overlay_bottom_offset_mobile": 90,
             "link": "shopify://collections",
             "button": "Entdecken",
             "open_in_new_tab": false
@@ -30,9 +32,11 @@
           "settings": {
             "image": "shopify://shop_images/PhotoPlatzhalter_2.png",
             "text": "Ortho",
-            "overlay_top_offset": 88,
+            "text_subtext": "",
+            "overlay_bottom_offset": 20,
             "text_mobile": "Ortho",
-            "overlay_top_offset_mobile": 10,
+            "text_subtext_mobile": "",
+            "overlay_bottom_offset_mobile": 90,
             "link": "shopify://blogs/news",
             "button": "Entdecken",
             "open_in_new_tab": false
@@ -43,9 +47,11 @@
           "settings": {
             "image": "shopify://shop_images/PhotoPlatzhalter_3.png",
             "text": "Zubehör",
-            "overlay_top_offset": 88,
+            "text_subtext": "",
+            "overlay_bottom_offset": 20,
             "text_mobile": "Zubehör",
-            "overlay_top_offset_mobile": 10,
+            "text_subtext_mobile": "",
+            "overlay_bottom_offset_mobile": 90,
             "link": "shopify://blogs/news",
             "button": "Entdecken",
             "open_in_new_tab": false
@@ -727,7 +733,7 @@
       ],
       "name": "t:names.image_with_text",
       "settings": {
-        "custom_class": "full-width-image",
+        "custom_class": "full-width-image-content",
         "content_direction": "row",
         "vertical_on_mobile": true,
         "horizontal_alignment": "center",
@@ -984,7 +990,7 @@
       ],
       "name": "t:names.image_with_text",
       "settings": {
-        "custom_class": "half-width-image",
+        "custom_class": "half-width-image-content",
         "content_direction": "row",
         "vertical_on_mobile": true,
         "horizontal_alignment": "center",

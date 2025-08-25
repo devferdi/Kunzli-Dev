@@ -38,6 +38,7 @@ body {
 .explore-button {
   display: flex;
   flex-direction: row;
+  align-items: center;
   background-color: #fff;
   color: #000;
   white-space: nowrap;
@@ -46,6 +47,7 @@ body {
   font-weight: 500;
   line-height: 2.2rem;
   padding: 8px 12px 8px 20px;
+    backdrop-filter: blur(10px); 
 }
 
 .border-top {

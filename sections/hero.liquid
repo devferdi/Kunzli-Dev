@@ -14,7 +14,7 @@
     {{ section.settings.scroll_margin_top_mobile }}px;
     {% endif %}
   }
-  
+
 
   @media screen and (min-width: 750px) {
     .section:has(.section-{{ section.id }}) {
@@ -49,6 +49,47 @@
         class="hero__image"
         loading="lazy"
       >
+
+      <div class="hero-slide-overlay" style="bottom: {{ block.settings.overlay_bottom_offset }}px;">
+        {% if block.settings.text != blank %}
+          <h2 class="h-25 h-md-36 t-semi-bold {% if block.settings.dark_color %} c-white {% endif %}">
+            {{ block.settings.text | escape | newline_to_br }}
+          </h2>
+        {% endif %}
+        {% if block.settings.text_subtext != blank %}
+          <span class="t-16 t-md-18 t-medium {% if block.settings.dark_color %} c-white {% endif %}">
+            {{ block.settings.text_subtext | escape | newline_to_br }}
+          </span>
+        {% endif %}
+
+        {% if block.settings.button != blank and block.settings.link != blank %}
+         
+         
+         {% if block.settings.dark_color %}
+         
+           {%
+            render 'explore-button',
+            href: block.settings.link,
+            text: block.settings.button,
+            target: block.settings.open_in_new_tab | default: false | and: '_blank',
+            bg_color: 'rgba(255, 255, 255, 0.2)'
+            color: 'rgba(255, 255, 255, 1)'
+          %}
+
+
+         {% else %}
+
+          {%
+            render 'explore-button',
+            href: block.settings.link,
+            text: block.settings.button,
+            target: block.settings.open_in_new_tab | default: false | and: '_blank',
+            bg_color: 'rgba(255, 255, 255, 0.6)'
+          %}
+        {% endif %}
+                {% endif %}
+
+      </div>
     </div>
 
   {% elsif block_count == 2 %}
@@ -69,7 +110,6 @@
     {% assign block_3 = section.blocks[2] %}
 
     <div class="hero__media-large">
-
       <img
         src="{{ block_1.settings.image | image_url: width: 1920 }}"
         alt="{{ block_1.settings.image.alt | escape }}"
@@ -77,21 +117,17 @@
         loading="lazy"
       >
       <div class="hero-slide-overlay" style="bottom: {{ block_1.settings.overlay_bottom_offset }}px;">
-       {% if block_1.settings.text != blank %}
-          
-        <h2 class="h-25 h-md-36 t-semi-bold">
-           
+        {% if block_1.settings.text != blank %}
+          <h2 class="h-25 h-md-36 t-semi-bold">
             {{ block_1.settings.text | escape | newline_to_br }}
-           </h2>
-{% endif %}
-       {% if block_1.settings.text_subtext != blank %}
-          
-        <span class="t-16 t-md-18 t-medium">
-           
+          </h2>
+        {% endif %}
+        {% if block_1.settings.text_subtext != blank %}
+          <span class="t-16 t-md-18 t-medium">
             {{ block_1.settings.text_subtext | escape | newline_to_br }}
-        </span>
-{% endif %}
-       
+          </span>
+        {% endif %}
+
         {% if block_1.settings.button != blank and block_1.settings.link != blank %}
           {%
             render 'explore-button',
@@ -102,8 +138,6 @@
           %}
         {% endif %}
       </div>
-
-    
     </div>
 
     <div class="hero__media-small-column">
@@ -221,7 +255,6 @@
   {% endfor %}
 {% endcapture %}
 
-
 {%- comment -%} Dots/pagination (same control type as your working slideshow) {%- endcomment -%}
 {% capture hero_controls %}
   {%- render 'slideshow-controls',
@@ -270,12 +303,17 @@
           "id": "image_mobile",
           "label": "Mobile Image (optional)"
         },
+         {
+      "type": "checkbox",
+      "id": "dark_color",
+      "label": "Dark Image"
+    },
         {
           "type": "textarea",
           "id": "text",
           "label": "Text"
         },
-         {
+        {
           "type": "textarea",
           "id": "text_subtext",
           "label": "Text Subtitle (optional)"
@@ -295,7 +333,7 @@
           "id": "text_mobile",
           "label": "Text mobile (optional)"
         },
-         {
+        {
           "type": "textarea",
           "id": "text_subtext_mobile",
           "label": "Text Subtitle mobile (optional)"
@@ -333,13 +371,11 @@
     "groups": ["header"]
   },
   "settings": [
-    
-
     {
       "type": "header",
       "content": "t:content.layout"
     },
-     {
+    {
       "type": "checkbox",
       "id": "full_height_hero",
       "label": "Full Height",

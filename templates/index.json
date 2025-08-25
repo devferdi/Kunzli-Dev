@@ -580,7 +580,7 @@
         }
       },
       "settings": {
-        "collection": "sneaker",
+        "collection": "ortho",
         "layout_type": "grid",
         "grid_mode": "custom",
         "grid_rows_pattern": "3,2,3",
@@ -627,6 +627,7 @@
             "horizontal_alignment_flex_direction_column": "flex-start",
             "vertical_alignment_flex_direction_column": "center",
             "gap": 88,
+            "gap_mobile": 12,
             "width": "custom",
             "custom_width": 100,
             "width_mobile": "fill",
@@ -835,6 +836,7 @@
           "settings": {
             "image": "shopify://shop_images/Frame_16.png",
             "link": "",
+            "custom_class": "",
             "image_ratio": "square",
             "width": "fill",
             "custom_width": 100,
@@ -866,6 +868,7 @@
             "horizontal_alignment_flex_direction_column": "center",
             "vertical_alignment_flex_direction_column": "center",
             "gap": 12,
+            "gap_mobile": 12,
             "width": "custom",
             "custom_width": 100,
             "width_mobile": "fill",

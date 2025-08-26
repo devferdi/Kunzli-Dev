@@ -1,0 +1,478 @@
+<link rel="stylesheet" href="{{ 'block-store-slideshow.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>{{ 'block-store-slideshow.css' | asset_url | stylesheet_tag }}</noscript>
+
+{%- liquid
+  assign using_meta = true
+
+  assign mo_handle = block.settings.mo_type | strip
+  assign entries = null
+
+  if using_meta
+    assign entries = shop.metaobjects[mo_handle].values
+
+    if block.settings.sort_by != blank
+      assign entries = entries | sort: block.settings.sort_by
+    endif
+
+    if block.settings.limit > 0
+      assign entries = entries | slice: 0, block.settings.limit
+    endif
+
+    assign item_count = entries.size
+  else
+    assign item_count = block.blocks.size
+  endif
+-%}
+
+{%- if item_count > 1 -%}
+  {% capture controls %}
+    {%- render 'slideshow-controls',
+      style: block.settings.slideshow_controls_style,
+      autoplay: block.settings.autoplay,
+      item_count: item_count,
+      show_arrows: false,
+      arrows_on_media: true,
+      controls_on_media: true,
+      pagination_position: 'center',
+      icon_style: block.settings.icons_style,
+      class: block.settings.icons_style
+    -%}
+  {% endcapture %}
+{%- endif -%}
+
+{%- capture slides -%}
+  {%- if using_meta -%}
+    {%- for mo in entries -%}
+
+      {%- capture slide_children -%}
+      
+        <div class="store-slideshow__content">
+          {%- if mo.heading -%}
+            <h2 class="custom-class t-medium h-22 h-md-36">{{ mo.heading }}</h2>
+          {%- endif -%}
+          {%- if mo.subheading -%}
+            <div class="store-slideshow__subheading">
+            <p class="custom-class t-14 t-medium" >{{ mo.subheading }}</p>
+           </div>
+          {%- endif -%}
+ 
+            <div class="store-slideshow__body">
+           
+              <div class="store-slideshow__body-half base-padding base-border">
+
+                         {%- if mo.hours_headline -%}
+                 <h2 class="custom-class t-uppercase t-medium h-18">{{ mo.hours_headline }}</h2>
+                {%- endif -%}
+
+                        {% assign days = "mon|Montag,tue|Dienstag,wed|Mittwoch,thu|Donnerstag,fri|Freitag,sat|Samstag,sun|Sonntag" | split: "," %}
+                  <table class="hours-table">
+                    <tbody>
+                      {% for pair in days %}
+                        {% assign parts = pair | split: "|" %}
+                        {% assign key = parts[0] %}
+                        {% assign label = parts[1] %}
+
+                        {% assign field_key = key | append: "_hours" %}
+                  {% assign hours = mo[field_key] | strip %}
+
+                        <tr>
+                          <td>{{ label }}</td>
+                          <td>—</td>
+                          <td>{{ hours | default: "—" }}</td>
+                        </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+               
+              </div>
+            <div class="store-slideshow__body-half store-slideshow__body-half-body">
+              <div class="store-slideshow__body-free c-red-background base-padding">
+                <div class="store-slideshow__address">
+                  <p class="custom-class t-16 t-md-18 t-medium c-white t-uppercase" >{{ mo.adresse_headline }}</p>
+                  <p class="custom-class t-14 t-medium c-white" >{{ mo.adresse }}</p>
+                </div>
+              </div>
+              <div class="store-slideshow__body-free base-padding base-border">
+             
+
+{%- assign target_id = mo.special_hours_id | strip -%}
+{%- assign all_rows = shop.metaobjects['special_hours_row'].values -%}
+{%- assign rows = all_rows | where: 'special_hours_id', target_id -%}
+{%- if rows and rows.first and rows.first.order != nil -%}
+  {%- assign rows = rows | sort: 'order' -%}
+{%- endif -%}
+
+{%- capture rows_html -%}{%- endcapture -%}
+{%- assign matched = 0 -%}
+
+{%- if rows and rows.size > 0 -%}
+  {%- for r in rows -%}
+    {%- assign label = r.label | default: r.fields.label.value | default: r.value.label -%}
+    {%- assign hours = r.hours | default: r.fields.hours.value | default: r.value.hours -%}
+    {%- if label or hours -%}
+      {%- capture rows_html -%}{{ rows_html }}
+        <tr>
+          <td>{{ label }}</td>
+          <td>&mdash;</td>
+          <td>{{ hours | default: "—" }}</td>
+        </tr>
+      {%- endcapture -%}
+      {%- assign matched = matched | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
+{%- if mo.special_hours_headline or mo.special_hours_text or rows_html != blank -%}
+  <div class="special-hours-card">
+    {%- if mo.special_hours_headline -%}
+      <h3 class="special-hours-title">{{ mo.special_hours_headline }}</h3>
+    {%- endif -%}
+    {%- if mo.special_hours_text -%}
+      <p class="special-hours-text">{{ mo.special_hours_text }}</p>
+    {%- endif -%}
+
+    {%- if rows_html != blank -%}
+      <table class="hours-table"><tbody>
+        {{ rows_html }}
+      </tbody></table>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+                
+              </div>
+
+
+            </div>
+
+
+
+               
+            </div>
+          
+        </div>
+      {%- endcapture -%}
+
+      {%- render 'slideshow-slide',
+        index: forloop.index0,
+        children: slide_children,
+        slide_id: mo.handle | default: mo.id,
+        hidden: forloop.index0 != 0,
+        media_fit: 'cover'
+      -%}
+    {%- endfor -%}
+  {%- else -%}
+    {% content_for 'blocks' %}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- liquid
+  assign slideshow_class = 'slideshow--single-media'
+  if item_count > 1
+    assign slideshow_class = ''
+  endif
+
+  assign show_arrows = true
+  if block.settings.icons_style == 'none' or item_count <= 1
+    assign show_arrows = false
+  endif
+-%}
+
+{% capture style %}
+  {% render 'size-style', settings: block.settings %}
+  {% render 'spacing-style', settings: block.settings %}
+  {% render 'border-override', settings: block.settings %}
+{% endcapture %}
+
+<div
+  class="slideshow-block store-slideshow-block spacing-style size-style border-style color-{{ block.settings.color_scheme }} {{ block.settings.custom_class }}"
+  style="{{ style }}"
+  {{ block.shopify_attributes }}
+>
+  {% render 'slideshow',
+    class: slideshow_class,
+    controls: controls,
+    show_arrows: show_arrows,
+    icon_style: block.settings.icons_style,
+    autoplay: block.settings.autoplay,
+    autoplay_speed: block.settings.autoplay_speed,
+    slides: slides,
+    slide_count: item_count,
+    slide_size: block.settings.slide_height,
+    arrows_class: block.settings.icons_style
+  %}
+</div>
+
+{% schema %}
+{
+  "name": "Store Slideshow",
+  "tag": null,
+  "blocks": [{ "type": "_slide" }],
+  "settings": [
+    {
+      "type": "text",
+      "id": "mo_type",
+      "label": "Metaobject type handle",
+      "info": "Example: hero_slide",
+      "default": "hero_slide"
+    },
+    {
+      "type": "text",
+      "id": "sort_by",
+      "label": "Sort by field (optional)",
+      "info": "Example: position or heading"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Max slides (0 = all)",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "icons_style",
+      "label": "t:settings.navigation",
+      "options": [
+        { "value": "arrow", "label": "t:options.arrows" },
+        { "value": "chevron", "label": "t:options.chevrons" },
+        { "value": "arrows_large", "label": "t:options.large_arrows" },
+        { "value": "chevron_large", "label": "t:options.large_chevrons" },
+        { "value": "arrows_custom", "label": "Custom Arrows" },
+        { "value": "none", "label": "t:options.none" }
+      ],
+      "default": "arrows_large"
+    },
+    { "type": "text", "id": "custom_class", "label": "Custom Class" },
+    {
+      "type": "select",
+      "id": "slideshow_controls_style",
+      "label": "t:settings.pagination",
+      "options": [
+        { "value": "dots", "label": "t:options.dots" },
+        { "value": "counter", "label": "t:options.counter" }
+      ],
+      "default": "dots"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:settings.color_scheme",
+      "default": "primary"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "t:settings.auto_rotate_slides",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "t:settings.speed",
+      "min": 3,
+      "max": 7,
+      "step": 1,
+      "unit": "s",
+      "default": 4,
+      "visible_if": "{{ block.settings.autoplay }}"
+    },
+    {
+      "type": "select",
+      "id": "slide_height",
+      "label": "t:settings.height",
+      "options": [
+        { "value": "auto", "label": "t:options.auto" },
+        { "value": "small", "label": "t:options.small" },
+        { "value": "medium", "label": "t:options.medium" },
+        { "value": "large", "label": "t:options.large" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "header",
+      "content": "t:content.size"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        { "value": "adapt", "label": "t:options.auto" },
+        { "value": "portrait", "label": "t:options.portrait" },
+        { "value": "square", "label": "t:options.square" },
+        { "value": "landscape", "label": "t:options.landscape" }
+      ],
+      "default": "adapt",
+      "label": "t:settings.aspect_ratio"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "t:settings.width_desktop",
+      "options": [
+        { "value": "fit-content", "label": "t:options.fit_content" },
+        { "value": "fill", "label": "t:options.fill" },
+        { "value": "custom", "label": "t:options.custom" }
+      ],
+      "default": "fill"
+    },
+    {
+      "type": "range",
+      "id": "custom_width",
+      "label": "t:settings.custom_width",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 100,
+      "visible_if": "{{ block.settings.width == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "width_mobile",
+      "label": "t:settings.width_mobile",
+      "options": [
+        { "value": "fit-content", "label": "t:options.fit_content" },
+        { "value": "fill", "label": "t:options.fill" },
+        { "value": "custom", "label": "t:options.custom" }
+      ],
+      "default": "fill"
+    },
+    {
+      "type": "range",
+      "id": "custom_width_mobile",
+      "label": "t:settings.custom_width",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 100,
+      "visible_if": "{{ block.settings.width_mobile == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "t:settings.height",
+      "options": [
+        { "value": "fit", "label": "t:options.fit_content" },
+        { "value": "fill", "label": "t:options.fill" }
+      ],
+      "default": "fit",
+      "visible_if": "{{ block.settings.image_ratio == 'adapt' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.borders"
+    },
+    {
+      "type": "select",
+      "id": "border",
+      "label": "t:settings.style",
+      "options": [
+        { "value": "none", "label": "t:options.none" },
+        { "value": "solid", "label": "t:options.solid" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "t:settings.thickness",
+      "default": 1,
+      "visible_if": "{{ block.settings.border != 'none' }}"
+    },
+    {
+      "type": "range",
+      "id": "border_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "t:settings.opacity",
+      "default": 100,
+      "visible_if": "{{ block.settings.border != 'none' }}"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "t:settings.border_radius",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-start",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-end",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Store Slideshow",
+      "category": "Custom",
+      "blocks": {
+        "slide_1": {
+          "type": "_slide",
+          "settings": {
+            "horizontal_alignment_flex_direction_column": "center"
+          }
+        },
+        "slide_2": {
+          "type": "_slide",
+          "settings": {
+            "horizontal_alignment_flex_direction_column": "center"
+          }
+        }
+      },
+      "block_order": ["slide_1", "slide_2"]
+    }
+  ]
+}
+{% endschema %}

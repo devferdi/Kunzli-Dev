@@ -1,0 +1,131 @@
+.store-slideshow-block {
+  padding: var(--base-padding-desktop);
+  align-content: center;
+
+  slideshow-component {
+    height: 100%;
+    slideshow-container {
+      display: flex;
+      flex-direction: column-reverse;
+      height: 100%;
+      align-items: center;
+      slideshow-arrows {
+        mix-blend-mode: normal;
+        align-items: end;
+        justify-content: end;
+        gap: 15px;
+        position: relative;
+        margin-left: auto;
+        padding-top: var(--base-padding-desktop);
+
+        .slideshow-control--style-arrows_custom {
+          opacity: 1;
+          color: #000;
+          animation: none !important;
+          padding: 0;
+          min-height: fit-content;
+          line-height: normal;
+
+          .svg-wrapper {
+            height: 30px;
+            width: 30px;
+            svg {
+              height: 30px;
+              width: 30px;
+            }
+          }
+        }
+      }
+      .store-slideshow__content {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        height: 100%;
+        position: relative;
+        z-index: var(--layer-flat);
+
+        .store-slideshow__subheading {
+          max-width: 60%;
+          margin-inline-start: 0;
+        }
+
+        .store-slideshow__body {
+          display: flex;
+          flex-direction: row;
+          height: 100%;
+          gap: 20px;
+
+          .store-slideshow__body-half {
+            flex: 1 1 0%;
+            display: flex;
+            flex-direction: column;
+
+            .hours-table {
+              width: 100%;
+              margin: auto 0;
+            }
+
+            /* base table */
+            .hours-table {
+              width: 100%;
+              border-collapse: collapse;
+              table-layout: fixed; /* enables fixed 40/20/40 widths */
+
+              /* (flattened) cell styles */
+              td {
+                padding: 3px 0;
+                vertical-align: top;
+                font-variant-numeric: tabular-nums;
+                font-size: 14px;
+                font-weight: 500; /* "medium" is not valid; use 500 */
+              }
+
+              /* alignments */
+              td:nth-child(1) {
+                text-align: left;
+              }
+              td:nth-child(2) {
+                text-align: center;
+              }
+              td:nth-child(3) {
+                text-align: right;
+              }
+
+              /* keep dash/times tidy */
+              td:nth-child(2),
+              td:nth-child(3) {
+                white-space: nowrap;
+              }
+
+              /* set the column widths (applied via the first row) */
+              tbody tr:first-child td:nth-child(1) {
+                width: 40%;
+              }
+              tbody tr:first-child td:nth-child(2) {
+                width: 20%;
+              }
+              tbody tr:first-child td:nth-child(3) {
+                width: 40%;
+              }
+            }
+          }
+          .store-slideshow__body-half-body {
+            height: 100%;
+            gap: 20px;
+
+            .store-slideshow__body-free {
+              .store-slideshow__address {
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 749px) {
+}

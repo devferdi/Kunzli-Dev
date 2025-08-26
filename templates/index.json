@@ -16,6 +16,7 @@
           "type": "media_block",
           "settings": {
             "image": "shopify://shop_images/PhotoPlatzhalter_1.png",
+            "dark_color": false,
             "text": "Unsere neuen Sneaker – sportlich, hochwertig, echt Künzli.",
             "text_subtext": "",
             "overlay_bottom_offset": 40,
@@ -31,6 +32,7 @@
           "type": "media_block",
           "settings": {
             "image": "shopify://shop_images/PhotoPlatzhalter_2.png",
+            "dark_color": false,
             "text": "Ortho",
             "text_subtext": "",
             "overlay_bottom_offset": 20,
@@ -46,6 +48,7 @@
           "type": "media_block",
           "settings": {
             "image": "shopify://shop_images/PhotoPlatzhalter_3.png",
+            "dark_color": false,
             "text": "Zubehör",
             "text_subtext": "",
             "overlay_bottom_offset": 20,
@@ -859,7 +862,7 @@
           "settings": {
             "link": "",
             "open_in_new_tab": false,
-            "custom_class": "",
+            "custom_class": "square",
             "content_direction": "column",
             "vertical_on_mobile": true,
             "horizontal_alignment": "flex-start",

@@ -42,7 +42,7 @@
 >
   {% if block_count == 1 %}
     {% assign block = section.blocks[0] %}
-    <div class="hero__media-large">
+    <div class="hero__media-large hero__media-large-single">
       <img
         src="{{ block.settings.image | image_url: width: 1920 }}"
         alt="{{ block.settings.image.alt | escape }}"
@@ -50,14 +50,14 @@
         loading="lazy"
       >
 
-      <div class="hero-slide-overlay" style="bottom: {{ block.settings.overlay_bottom_offset }}px;">
+      <div class="hero-slide-overlay">
         {% if block.settings.text != blank %}
-          <h2 class="h-25 h-md-36 t-semi-bold {% if block.settings.dark_color %} c-white {% endif %}">
+          <h2 class="h-44 h-md-96 t-semi-bold t-center {% if block.settings.dark_color %} c-white {% endif %}">
             {{ block.settings.text | escape | newline_to_br }}
           </h2>
         {% endif %}
         {% if block.settings.text_subtext != blank %}
-          <span class="t-16 t-md-18 t-medium {% if block.settings.dark_color %} c-white {% endif %}">
+          <span class="t-16 t-md-18 t-medium t-center {% if block.settings.dark_color %} c-white {% endif %}">
             {{ block.settings.text_subtext | escape | newline_to_br }}
           </span>
         {% endif %}
@@ -201,6 +201,7 @@
 {%- assign hero_slide_count = hero_blocks.size -%}
 
 {%- comment -%} Build slides {%- endcomment -%}
+ 
 {% capture hero_slides %}
   {% for block in hero_blocks %}
 
@@ -213,8 +214,9 @@
         <img src="{{ block.settings.image | image_url: width: 960 }}" alt="{{ block.settings.image.alt | escape }}" class="hero__image" loading="lazy">
       {% endif %}
 
-      <div class="swiper-slide-overlay" style="bottom: {{ block.settings.overlay_bottom_offset_mobile }}px;">
-        <h2 class="h-25 h-md-36 t-center t-semi-bold">
+      <div class="swiper-slide-overlay"       {% if block_count != 1 %}
+style="bottom: {{ block.settings.overlay_bottom_offset_mobile }}px;" {% endif %}>
+        <h2 class="h-25 h-md-36 t-center t-semi-bold {% if block.settings.dark_color %} c-white {% endif %}">
           {% if block.settings.text_mobile != blank %}
             {{ block.settings.text_mobile | escape | newline_to_br }}
           {% else %}
@@ -222,7 +224,7 @@
           {% endif %}
         </h2>
           
-        <span class="t-16 t-md-18 t-center t-medium">
+        <span class="t-16 t-md-18 t-center t-medium {% if block.settings.dark_color %} c-white {% endif %}">
            
  {% if block.settings.text_subtext_mobile != blank %}
             {{ block.settings.text_subtext_mobile | escape | newline_to_br }}
@@ -232,16 +234,40 @@
         </span>
 
         {% if block.settings.button != blank and block.settings.link != blank %}
-          {% render 'explore-button',
+             {% if block.settings.dark_color %}
+         
+           {%
+            render 'explore-button',
             href: block.settings.link,
             text: block.settings.button,
             target: block.settings.open_in_new_tab | default: false | and: '_blank',
-            bg_color: 'rgba(255, 255, 255, 0.6)' %}
+            bg_color: 'rgba(255, 255, 255, 0.2)'
+            color: 'rgba(255, 255, 255, 1)'
+          %}
+
+
+         {% else %}
+
+          {%
+            render 'explore-button',
+            href: block.settings.link,
+            text: block.settings.button,
+            target: block.settings.open_in_new_tab | default: false | and: '_blank',
+            bg_color: 'rgba(255, 255, 255, 0.6)'
+          %}
+        {% endif %}
         {% endif %}
       </div>
 
     {% endcapture %}
+      {% if block_count == 1 %}
+
+{%- assign slide_classes = 'base-padding hero__slide-single' -%}
+      {%- else -%}
 {%- assign slide_classes = 'base-padding' -%}
+{%- endif -%}
+
+
 {%- if section.settings.full_height_hero -%}
   {%- assign slide_classes = slide_classes | append: ' swiper-slide-full' -%}
 {%- endif -%}
@@ -254,7 +280,7 @@
 
   {% endfor %}
 {% endcapture %}
-
+{% if block_count != 1 %}
 {%- comment -%} Dots/pagination (same control type as your working slideshow) {%- endcomment -%}
 {% capture hero_controls %}
   {%- render 'slideshow-controls',
@@ -268,6 +294,7 @@
     icon_style: 'arrow'
   -%}
 {% endcapture %}
+{% endif %}
 
 <div class="hero__media-slideshow hidden--desktop">
   {% render 'slideshow',
@@ -321,7 +348,7 @@
         {
           "type": "range",
           "id": "overlay_bottom_offset",
-          "label": "Text vertical position (Bottom offset)",
+          "label": "Text vertical position (Bottom offset) if more than 1 Block",
           "min": 0,
           "max": 100,
           "step": 1,

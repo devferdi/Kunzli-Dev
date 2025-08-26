@@ -30,6 +30,15 @@
 
 }
 
+.half-width-image-content.image-right {
+    .image-block__image {
+
+      border-right: none;
+    border-left: 1px solid #000;
+}
+
+}
+
 @media screen and (max-width: 749px) {
   .full-width-image-content {
     .custom-section-background img {
@@ -52,7 +61,7 @@
 
   .half-width-image-content {
 
-    .group-block-content {
+    .square {
       aspect-ratio: 1;
     }
 

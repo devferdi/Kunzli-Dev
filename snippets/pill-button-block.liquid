@@ -1,0 +1,19 @@
+<a
+  href="{{ block.settings.link }}"
+  class="{{ block.settings.class }}"
+  {% if block.settings.open_in_new_tab %}
+    target="{{ target }}" rel="noopener"
+  {% endif %}
+>
+  <div
+    class="
+      button
+      pill-button
+       {{ block.settings.style_variant }}
+    "  
+  >
+    <span class="button__text">{{ block.settings.label  }}</span>
+   
+  </div>
+</a>
+

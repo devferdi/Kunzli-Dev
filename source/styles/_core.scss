@@ -21,18 +21,18 @@ body {
 }
 
 .base-padding {
-  padding: var(--base-padding-mobile);
+  padding: var(--base-padding-mobile) !important ;
 }
 
   .base-padding-half {
-    padding-top: calc(var(--base-padding-desktop) / 2);
-    padding-right: var(--base-padding-mobile);
-    padding-bottom: calc(var(--base-padding-desktop) / 2);
-    padding-left: var(--base-padding-mobile);
+    padding-top: calc(var(--base-padding-desktop) / 2) !important;
+    padding-right: var(--base-padding-mobile) !important;
+    padding-bottom: calc(var(--base-padding-desktop) / 2) !important;
+    padding-left: var(--base-padding-mobile) !important;
   }
 
 .base-padding-sides {
-  padding: 0 var(--base-padding-mobile);
+  padding: 0 var(--base-padding-mobile) !important;
 }
 
 .explore-button {
@@ -48,6 +48,30 @@ body {
   line-height: 2.2rem;
   padding: 8px 12px 8px 20px;
     backdrop-filter: blur(10px); 
+    border-radius: 50px;
+}
+
+.pill-button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff;
+  color: #000;
+  white-space: nowrap;
+  gap: 10px;
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 2.2rem;
+  padding: 8px 12px 8px 20px;
+    border-radius: 50px;
+    border: 1px solid #000;
+    min-width: 180px;
+
+}
+
+.base-border {
+  border: 1px solid #000;
 }
 
 .border-top {
@@ -68,6 +92,12 @@ body {
 .explore-button.style-2 {
   background-color: transparent;
   color: #000;
+}
+
+.explore-button.style-3 {
+  background-color: transparent;
+  color: #000;
+  border: 1px solid #000;
 }
 
 .resource-list__row {
@@ -105,19 +135,24 @@ body {
     line-height: 2.2rem;
   }
 
+    .pill-button {
+    font-size: 1.8rem;
+    line-height: 2.2rem;
+  }
+
   .base-padding {
-    padding: var(--base-padding-desktop);
+    padding: var(--base-padding-desktop) !important;
   }
 
   .base-padding-half {
-    padding-top: calc(var(--base-padding-desktop) / 2);
-    padding-right: var(--base-padding-desktop);
-    padding-bottom: calc(var(--base-padding-desktop) / 2);
-    padding-left: var(--base-padding-desktop);
+    padding-top: calc(var(--base-padding-desktop) / 2) !important;
+    padding-right: var(--base-padding-desktop) !important;
+    padding-bottom: calc(var(--base-padding-desktop) / 2)  !important;
+    padding-left: var(--base-padding-desktop) !important;
   }
 
   .base-padding-sides {
-    padding: 0 var(--base-padding-desktop);
+    padding: 0 var(--base-padding-desktop) !important;
   }
 }
 
@@ -138,5 +173,21 @@ body {
 
     padding-inline: var(--padding-inline-start-mobile)
       var(--padding-inline-end-mobile);
+  }
+
+.pill-button-group .group-block-content {
+  justify-content: space-between;
+
+    .text-block {
+      flex: unset !important;
+    }
+}
+
+
+   .pill-button {
+    padding: 8px 5px;
+    min-width: 0;
+
+   
   }
 }

@@ -70,6 +70,7 @@
           "type": "media_block",
           "settings": {
             "image": "shopify://shop_images/PhotoPlatzhalter_18c6f43e-9e10-4966-9828-f7a89ba833d0.png",
+            "dark_color": false,
             "text": "Ortho® – medizinische Schuhe mit System",
             "text_subtext": "Individuelle Stabilität und Komfort für Alltag und Therapie.",
             "overlay_bottom_offset": 40,
@@ -85,6 +86,7 @@
           "type": "media_block",
           "settings": {
             "image": "shopify://shop_images/PhotoPlatzhalter_78c0f01a-4e78-4d69-b367-0ddfc3ef9797.png",
+            "dark_color": false,
             "text": "Warum Ortho®",
             "text_subtext": "",
             "overlay_bottom_offset": 20,
@@ -100,6 +102,7 @@
           "type": "media_block",
           "settings": {
             "image": "shopify://shop_images/PhotoPlatzhalter_aa25645a-8973-4e0a-875c-305ed1e0e79d.png",
+            "dark_color": false,
             "text": "Das Ortho® - Stabilsystem",
             "text_subtext": "",
             "overlay_bottom_offset": 20,

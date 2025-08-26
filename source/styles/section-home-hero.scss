@@ -99,6 +99,21 @@
   width: calc(100% - 2 * (var(--base-padding-desktop) + 40px));
 }
 
+.hero__media-large-single {
+  .hero-slide-overlay {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: auto;
+  left: 50%;
+  bottom: 50%;
+      transform: translate(-50%, 50%);
+
+}
+}
+
 @media screen and (max-width: 749px) {
   .hero__media-layout {
     display: none;
@@ -160,10 +175,20 @@
       }
     }
   }
+
+    .hero__slide-single {
+      .swiper-slide-overlay {
+
+        bottom: 50%;
+            transform: translate(-50%, 50%);
+      }
+  }
 }
 
 
 @media screen and (min-width: 750px) {
+
+
   .hero__media-small:hover {
 
 /* your cut sizes as % of 660px */

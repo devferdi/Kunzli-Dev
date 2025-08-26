@@ -1,0 +1,150 @@
+{% liquid
+  assign entries = shop.metaobjects[section.settings.mo_handle].values | sort: "year"
+%}
+
+<link rel="stylesheet" href="{{ 'section-timeline.css' | asset_url }}" media="print" onload="this.media='all'"> 
+<noscript>{{ 'section-timeline.css' | asset_url | stylesheet_tag }}</noscript>
+
+<div class="section section--{{ section.settings.section_width }} color-{{ section.settings.color_scheme }} spacing-style" style="{% render 'spacing-padding', settings: section.settings %}">
+  {%- if entries -%}
+    {% comment %}Desktop slideshow{% endcomment %}
+    {% capture slides %}
+      {% for mo in entries %}
+        {% capture slide_children %}
+            <div class="base-padding">
+          <div class="timeline-slide base-border ">
+            <div class="timeline-slide__text border-right base-padding">
+              {% if mo.year %}<p class="timeline-slide__year h-md-36 t-medium">{{ mo.year }}</p>{% endif %}
+              {% if mo.title %}<h2 class="timeline-slide__title h-md-36 t-medium">{{ mo.title }}</h2>{% endif %}
+              {% if mo.text %}<p class="timeline-slide__content t-18">{{ mo.text }}</p>{% endif %}
+            </div>
+            {% if mo.image %}
+              <div class="timeline-slide__image base-padding">
+                {{ mo.image | image_url: width: 800 | image_tag: loading: 'lazy', alt: mo.title }}
+              </div>
+            {% endif %}
+          </div>
+                    </div>
+
+        {% endcapture %}
+        {% render 'slideshow-slide', index: forloop.index0, children: slide_children %}
+      {% endfor %}
+    {% endcapture %}
+
+    {% capture controls %}
+      <slideshow-controls class="timeline-controls" ref="slideshowControls"> 
+        <div class="timeline-controls__list">
+          {% for mo in entries %}
+              <button class="slideshow-control button button-unstyled button-timeline" on:click="/select/{{ forloop.index0 }}" ref="dots[]" {% if forloop.first %}aria-selected="true"{% endif %}>{{ mo.year }}</button>
+          {% endfor %}
+        </div>
+      </slideshow-controls>
+    {% endcapture %}
+ 
+    <div class="timeline-desktop hidden--mobile">
+      {% render 'timeline-slideshow', class: 'timeline-slideshow', infinite: false, controls: controls, slides: slides, slide_count: entries.size, slide_size: section.settings.slide_height, show_arrows: true %}
+    </div>
+
+    <div class="timeline-mobile hidden--desktop">
+      {% for mo in entries %}
+        <accordion-custom class="timeline-accordion">
+          <details>
+            <summary>{{ mo.year }}</summary>
+            <div class="timeline-accordion__content">
+              {% if mo.title %}<h3 class="timeline-accordion__title">{{ mo.title }}</h3>{% endif %}
+              {% if mo.image %}
+                <div class="timeline-accordion__image">{{ mo.image | image_url: width: 800 | image_tag: loading: 'lazy', alt: mo.title }}</div>
+              {% endif %}
+              {% if mo.text %}<div class="timeline-accordion__text">{{ mo.text }}</div>{% endif %}
+            </div>
+          </details>
+        </accordion-custom>
+      {% endfor %}
+    </div>
+  {%- endif -%}
+</div> 
+
+{% schema %}
+{
+  "name": "Timeline",
+  "settings": [
+    {
+      "type": "text",
+      "id": "mo_handle",
+      "label": "Metaobject type",
+      "default": "timeline"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:settings.section_width",
+      "options": [
+        {"value": "full-width", "label": "t:options.full_width"},
+        {"value": "page-width", "label": "t:options.page_width"}
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:settings.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "slide_height",
+      "label": "Slide height",
+      "min": 200,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "default": 400
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-start",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-end",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Timeline"
+    }
+  ]
+}
+{% endschema %}

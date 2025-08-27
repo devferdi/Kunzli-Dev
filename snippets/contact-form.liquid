@@ -8,6 +8,11 @@
   {% render 'contact-form', settings: block.settings, submit_button: content_for_submit_button %}
 {%- enddoc -%}
 
+<link rel="stylesheet" href="{{ 'block-contact-form.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>{{ 'block-contact-form.css' | asset_url | stylesheet_tag }}</noscript>
+
+
+
 <div
   class="
     contact-form

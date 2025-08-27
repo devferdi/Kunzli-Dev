@@ -5,6 +5,9 @@
 <link rel="stylesheet" href="{{ 'section-timeline.css' | asset_url }}" media="print" onload="this.media='all'"> 
 <noscript>{{ 'section-timeline.css' | asset_url | stylesheet_tag }}</noscript>
 
+  <script src="{{ 'section-timeline.js' | asset_url }}" defer></script>
+
+
 <div class="section section--{{ section.settings.section_width }} color-{{ section.settings.color_scheme }} spacing-style" style="{% render 'spacing-padding', settings: section.settings %}">
   {%- if entries -%}
     {% comment %}Desktop slideshow{% endcomment %}
@@ -45,24 +48,34 @@
       {% render 'timeline-slideshow', class: 'timeline-slideshow', infinite: false, controls: controls, slides: slides, slide_count: entries.size, slide_size: section.settings.slide_height, show_arrows: true %}
     </div>
 
-    <div class="timeline-mobile hidden--desktop">
-      {% for mo in entries %}
-        <accordion-custom class="timeline-accordion">
-          <details>
-            <summary>{{ mo.year }}</summary>
-            <div class="timeline-accordion__content">
-              {% if mo.title %}<h3 class="timeline-accordion__title">{{ mo.title }}</h3>{% endif %}
-              {% if mo.image %}
-                <div class="timeline-accordion__image">{{ mo.image | image_url: width: 800 | image_tag: loading: 'lazy', alt: mo.title }}</div>
-              {% endif %}
-              {% if mo.text %}<div class="timeline-accordion__text">{{ mo.text }}</div>{% endif %}
+   <div class="timeline-mobile hidden--desktop c-cream-background" data-accordion-group>
+  {% for mo in entries %}
+    <accordion-custom
+      class="timeline-accordion"
+      {% if forloop.first %}open-by-default-on-desktop open-by-default-on-mobile{% endif %}
+    >
+      <details {% if forloop.first %}open{% endif %}>
+        <summary>{{ mo.year }}</summary> 
+        <div class="timeline-accordion__content">
+            <p class="timeline-accordion__year h-25 t-medium">{{ mo.year }} </p>
+          {% if mo.title %}<h3 class="timeline-accordion__title h-25 t-medium">{{ mo.title }}</h3>{% endif %}
+                   {% if mo.text %}<div class="timeline-accordion__text t-16 t-medium">{{ mo.text }}</div>{% endif %}
+
+          {% if mo.image %}
+            <div class="timeline-accordion__image">
+              {{ mo.image | image_url: width: 800 | image_tag: loading: 'lazy', alt: mo.title }}
             </div>
-          </details>
-        </accordion-custom>
-      {% endfor %}
-    </div>
+          {% endif %}
+        </div>
+      </details>
+    </accordion-custom>
+  {% endfor %}
+</div>
+
   {%- endif -%}
 </div> 
+
+
 
 {% schema %}
 {

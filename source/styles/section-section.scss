@@ -22,21 +22,17 @@
 }
 
 .half-width-image-content {
-
   .image-block__image {
     padding: var(--base-padding-desktop);
     border-right: 1px solid #000;
   }
-
 }
 
 .half-width-image-content.image-right {
-    .image-block__image {
-
-      border-right: none;
+  .image-block__image {
+    border-right: none;
     border-left: 1px solid #000;
-}
-
+  }
 }
 
 @media screen and (max-width: 749px) {
@@ -60,15 +56,21 @@
   }
 
   .half-width-image-content {
-
     .square {
       aspect-ratio: 1;
     }
 
-  .image-block__image {
-    padding: var(--base-padding-mobile);
-    border-bottom: 1px solid #000;
+    .image-block__image {
+      padding: var(--base-padding-mobile);
+      border-bottom: 1px solid #000;
+    }
   }
 
-}
+  .half-width-image-content.image-right {
+    .image-block__image {
+      border-left: none;
+      border-bottom: none;
+      border-top: 1px solid #000;
+    }
+  }
 }

@@ -15,6 +15,13 @@
   background-color: var(--clr-red-100);
 }
 
+.c-cream-background {
+  background-color: var(--clr-cream-cray-100);
+}
+
+
+
+
 .t-uppercase {
   text-transform: uppercase;
 }
@@ -117,6 +124,15 @@
   margin-bottom: 0;
   font-family: var(--font-body-family);
   font-size: 1.6rem;
+  line-height: 2.2rem;
+}
+
+.t-18 {
+  display: block;
+  margin-top: 0;
+  margin-bottom: 0;
+  font-family: var(--font-body-family);
+  font-size: 1.8rem;
   line-height: 2.2rem;
 }
 

@@ -1,4 +1,9 @@
+.timeline-heading {
+  padding: 100px var(--base-padding-desktop) 70px;
+}
+
 .timeline-slideshow {
+  background-color: #eae9e5;
   .timeline-navigation {
     display: flex;
     flex-direction: row;
@@ -18,16 +23,15 @@
         padding: 0;
         min-height: auto;
 
-    .svg-wrapper {
-        width: 30px;
-        height: 30px;
-    }
+        .svg-wrapper {
+          width: 30px;
+          height: 30px;
+        }
 
-    .svg-wrapper>svg {
-   width: 30px;
-        height: 30px;
-}
-
+        .svg-wrapper > svg {
+          width: 30px;
+          height: 30px;
+        }
       }
 
       button[disabled] {
@@ -81,6 +85,9 @@
       .timeline-slide__title {
         margin: 0 !important;
       }
+      .timeline-slide__content {
+        width: 70%;
+      }
     }
     .timeline-slide__image {
       flex: 1 1 0%;
@@ -92,19 +99,131 @@
       }
     }
   }
+}
 
-  .timeline-accordion summary {
-    cursor: pointer;
-    padding: var(--base-padding-mobile) 0;
-    font-weight: 500;
+@media screen and (max-width: 749px) {
+  .timeline-heading {
+    padding: 40px var(--base-padding-mobile) 28px;
   }
-  .timeline-accordion__content {
-    padding: var(--base-padding-mobile) 0;
+
+  .timeline-mobile::before {
+    content: "";
+    position: absolute;
+    left: var(--rail-x);
+    top: 0;
+    bottom: 0;
+    width: var(--rail-w);
+    background: var(--rail-color);
+    z-index: 0;
   }
-  .timeline-accordion__image img {
-    max-width: 100%;
-    height: auto;
-    display: block;
-    margin-top: var(--base-padding-mobile);
+  .timeline-mobile {
+    position: relative;
+    padding-right: var(--base-padding-mobile);
+    padding-bottom: 40px;
+    padding-left: 48px;
+    --rail-x: 20px; /* rail X from the container's left */
+    --rail-w: 1px;
+    --dot-r: 8px; /* dot radius */
+    --rail-color: #000;
+    --bg-timeline: var(
+      --clr-cream-cray-100
+    ); /* match your timeline background */
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    .timeline-accordion {
+      position: relative;
+      details {
+        position: relative;
+        z-index: 1;
+        summary {
+          position: relative;
+          cursor: pointer;
+          padding: 6px 8px;
+          font-weight: medium;
+          font-size: 1.6rem;
+          width: fit-content;
+          background-color: var(--clr-cream-cray-100);
+          color: #000;
+          border: 1px solid #000;
+          border-radius: 50px;
+        }
+
+        summary::before {
+          content: "";
+          position: absolute;
+          left: calc(0px - (var(--rail-x) + var(--dot-r) + 8px));
+          top: 50%;
+          transform: translateY(-50%);
+          width: calc(var(--dot-r) * 2);
+          height: calc(var(--dot-r) * 2);
+          border-radius: 50%;
+          background: #fff;
+          border: 2px solid #000;
+          box-shadow: 0 0 0 3px var(--bg-timeline); /* halo to blend with bg */
+          z-index: 1;
+        }
+
+        .timeline-accordion__content {
+          padding: var(--base-padding-mobile) 0;
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+
+          p,
+          h3 {
+            margin: 0;
+          }
+
+          .timeline-accordion__image {
+            padding: var(--base-padding-mobile);
+            border: 1px solid #000;
+            img {
+              max-width: 100%;
+              height: auto;
+              display: block;
+              margin-top: var(--base-padding-mobile);
+            }
+          }
+        }
+      }
+
+      details[open] > summary {
+        background-color: #000;
+        color: var(--clr-cream-cray-100);
+      }
+      details[open] > summary::before {
+        background: #000;
+        border-color: #000;
+      }
+    }
+    .timeline-accordion:first-child summary::after {
+      content: "";
+      position: absolute;
+      left: calc(0px - (var(--rail-x) + var(--dot-r) + 8px));
+      width: 20px;
+      top: -10px; /* extend far above */
+      bottom: 50%; /* stop at dot center */
+      background: var(--bg-timeline);
+    }
+
+    .timeline-accordion:last-child::after {
+      content: "";
+      position: absolute;
+      left: calc(0px - (var(--rail-x) + var(--dot-r) + 8px));
+      width: 20px;
+      top: 50%; /* start at dot center */
+      bottom: -40px; /* extend far below */
+      background: var(--bg-timeline);
+    }
+    .timeline-accordion:last-child:has(details[open])::after {
+      content: "";
+      position: absolute;
+      left: calc(0px - (var(--rail-x) + var(--dot-r) + 8px));
+      width: 20px;
+      top: 2%; /* start at dot center */
+      bottom: -40px; /* extend far below */
+      background: var(--bg-timeline);
+    }
   }
 }

@@ -35,7 +35,7 @@
       controls_on_media: true,
       pagination_position: 'center',
       icon_style: block.settings.icons_style,
-      class: block.settings.icons_style
+      class: 'dark-dots-pagination'
     -%}
   {% endcapture %}
 {%- endif -%}
@@ -57,6 +57,13 @@
           {%- endif -%}
  
             <div class="store-slideshow__body">
+
+               <div class="store-slideshow__body-free hidden--desktop c-red-background base-padding">
+                <div class="store-slideshow__address">
+                  <p class="custom-class t-16 t-md-18 t-medium c-white t-uppercase" >{{ mo.adresse_headline }}</p>
+                  <p class="custom-class t-14 t-medium c-white" >{{ mo.adresse }}</p>
+                </div>
+              </div>
            
               <div class="store-slideshow__body-half base-padding base-border">
 
@@ -86,7 +93,7 @@
                
               </div>
             <div class="store-slideshow__body-half store-slideshow__body-half-body">
-              <div class="store-slideshow__body-free c-red-background base-padding">
+              <div class="store-slideshow__body-free hidden--mobile c-red-background base-padding">
                 <div class="store-slideshow__address">
                   <p class="custom-class t-16 t-md-18 t-medium c-white t-uppercase" >{{ mo.adresse_headline }}</p>
                   <p class="custom-class t-14 t-medium c-white" >{{ mo.adresse }}</p>

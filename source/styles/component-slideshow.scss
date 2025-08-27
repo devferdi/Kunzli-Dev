@@ -24,7 +24,7 @@ slideshow-controls {
     gap: 8px;
     justify-content: center;
     align-items: center;
-    padding: 10px 0;
+    padding: 10px 3px;
     position: absolute;
     bottom: 0;
     left: 0;
@@ -68,3 +68,27 @@ slideshow-controls {
     }
   }
 }
+
+
+slideshow-controls.dark-dots-pagination {
+    
+    .slideshow-controls__dots {
+  
+
+      button[aria-selected="true"] {
+        --color: rgb(0 0 0 / 1);
+        background: #000;
+      }
+    }
+  }
+
+  slideshow-controls.padding-pagination {
+    padding: var(--base-padding-mobile) !important;
+    position: relative;
+
+    .slideshow-controls__dots {
+      position: relative;
+
+ 
+    }
+  }

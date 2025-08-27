@@ -1,0 +1,133 @@
+{% liquid
+  assign entries = shop.metaobjects[section.settings.mo_handle].values | sort: 'sort_order'
+%}
+
+
+<link rel="stylesheet" href="{{ 'section-metaobject-cards.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>{{ 'section-metaobject-cards.css' | asset_url | stylesheet_tag }}</noscript>
+
+<div class="section section--{{ section.settings.section_width }}   color-{{ section.settings.color_scheme }} spacing-style" style="{% render 'spacing-padding', settings: section.settings %}">
+  {%- if entries  -%}
+    <div class="cards-grid hidden--mobile">
+      {%- for mo in entries -%}
+        <div class="cards-grid__item  border-bottom">
+          {%- if mo.image -%}
+            <div class="cards-grid__image base-padding">{{ mo.image | image_url: width: 800 | image_tag: loading: 'lazy', alt: mo.headline }}</div>
+          {%- endif -%}
+          <div class="cards-grid__content base-padding">
+            {%- if mo.headline -%}<h3 class="h-md-36 t-medium">{{ mo.headline }}</h3>{%- endif -%}
+            {%- if mo.text -%}<p class="t-18">{{ mo.text }}</p>{%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="cards-slideshow hidden--desktop">
+      {%- capture slides -%}
+        {%- for mo in entries -%}
+          {%- capture slide_children -%}
+            <div class="cards-grid__item">
+              {%- if mo.image -%}
+                <div class="cards-grid__image base-padding">{{ mo.image | image_url: width: 800 | image_tag: loading: 'lazy', alt: mo.headline }}</div>
+              {%- endif -%}
+              <div class="cards-grid__content base-padding"> 
+                {%- if mo.headline -%}<h3 class="h-25 t-medium">{{ mo.headline }}</h3>{%- endif -%}
+                {%- if mo.text -%}<p class="t-1">{{ mo.text }}</p>{%- endif -%}
+              </div>
+            </div>
+          {%- endcapture -%}
+          {%- render 'slideshow-slide', index: forloop.index0, children: slide_children -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+     
+        {% capture controls %}
+    {%- render 'slideshow-controls',
+      style: 'dots',
+      item_count: entries.size,
+      show_arrows: false,
+      arrows_on_media: true,
+      controls_on_media: true,
+      pagination_position: 'center',
+      icon_style: icon_style: 'arrow'
+      class: 'dark-dots-pagination padding-pagination'
+    -%}
+  {% endcapture %}
+      {%- render 'slideshow', slides: slides, slide_count: entries.size, controls: controls, show_arrows: false, icon_style: 'arrow' -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Metaobject cards",
+  "settings": [
+    {
+      "type": "text",
+      "id": "mo_handle",
+      "label": "Metaobject type",
+      "default": "cards"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:settings.section_width",
+      "options": [
+        {"value": "full-width", "label": "t:options.full_width"},
+        {"value": "page-width", "label": "t:options.page_width"}
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:settings.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-start",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-end",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Metaobject cards"
+    }
+  ]
+}
+{% endschema %}

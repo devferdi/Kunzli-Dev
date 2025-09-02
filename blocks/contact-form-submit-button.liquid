@@ -2,12 +2,14 @@
 
 <button
   type="submit"
-  class="button submit-button size-style {{ block.settings.style_class }}"
+  class="button submit-button explore-button size-style {{ block.settings.style_class }}"
   style="{% render 'size-style', settings: block.settings %}"
   {{ block.shopify_attributes }}
 >
   {{ block.settings.label }}
 </button>
+
+
 
 {% stylesheet %}
   .submit-button {

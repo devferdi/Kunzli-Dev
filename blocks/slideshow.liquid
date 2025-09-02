@@ -2,6 +2,10 @@
 <link rel="stylesheet" href="{{ 'block-slideshow.css' | asset_url }}" media="print" onload="this.media='all'">
 <noscript>{{ 'block-slideshow.css' | asset_url | stylesheet_tag }}</noscript>
 
+{% assign pagination_class = block.settings.icons_style
+  | append: ' '
+  | append: block.settings.icons_style_custom_class %}
+
 {% if block.blocks.size > 1 %}
   {% capture controls %}
     {%- render 'slideshow-controls',
@@ -13,7 +17,7 @@
       controls_on_media: true,
       pagination_position: 'center',
       icon_style: block.settings.icons_style,
-      class: block.settings.icons_style
+  class: pagination_class
       
     -%}
   {% endcapture %}
@@ -84,6 +88,8 @@
       "default": "arrows_large"
     },
     { "type": "text", "id": "custom_class", "label": "Custom Class" },
+        { "type": "text", "id": "icons_style_custom_class", "label": "Custom Class Pagination" },
+
     {
       "type": "select",
       "id": "slideshow_controls_style",

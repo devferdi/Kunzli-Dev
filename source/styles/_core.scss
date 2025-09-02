@@ -141,6 +141,11 @@ body {
 
 
 @media screen and (min-width: 750px) {
+
+.border-right-desktop {
+  border-right: 1px solid #000; 
+} 
+
   .explore-button {
     font-size: 1.8rem;
     line-height: 2.2rem;

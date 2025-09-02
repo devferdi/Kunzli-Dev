@@ -1,7 +1,7 @@
 
 
 {% capture submit_button %}
-  {% content_for 'block', type: 'contact-form-submit-button', id: 'submit-button' %}
+  {% content_for 'block', type: 'contact-form-submit-button-new', id: 'submit-button' %}
 {% endcapture %}
 
 {% render 'contact-form', settings: block.settings, submit_button: submit_button %}

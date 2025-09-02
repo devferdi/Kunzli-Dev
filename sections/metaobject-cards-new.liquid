@@ -1,0 +1,156 @@
+{% capture children %}
+  {% content_for 'blocks' %}
+{% endcapture %}
+
+<link rel="stylesheet" href="{{ 'section-metaobject-cards.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>{{ 'section-metaobject-cards.css' | asset_url | stylesheet_tag }}</noscript>
+
+<div class="section section--{{ section.settings.section_width }}   color-{{ section.settings.color_scheme }} spacing-style {{section.settings.custom_class}}" style="{% render 'spacing-padding', settings: section.settings %}">
+<div class="cards-grid hidden--mobile 
+      group-block-content
+      {% if request.design_mode %}group-block-content--design-mode{% endif %}
+      layout-panel-flex
+      layout-panel-flex--{{ settings.content_direction | default: 'column' }}
+      {% if settings.vertical_on_mobile %} mobile-column{% endif %}
+      {% if settings.horizontal_alignment_flex_direction_column_mobile %} mobile-column-vertical{% endif %}
+       {{ section.settings.section_style }}"     style="{% render 'layout-panel-style', settings: section.settings %}"
+>
+    
+            {{ children }}
+
+    </div>
+
+    <div class="cards-slideshow hidden--desktop" style="{% render 'layout-panel-style-slideshow', settings: section.settings %}">
+      {%- capture slides -%}
+         {{ children }}
+
+      {%- endcapture -%}
+     
+        {% capture controls %}
+    {%- render 'slideshow-controls',
+      style: 'dots',
+  item_count: section.blocks.size,
+      show_arrows: false,
+      arrows_on_media: true,
+      controls_on_media: true,
+      pagination_position: 'center',
+      icon_style: icon_style: 'arrow'
+      class: 'dark-dots-pagination padding-pagination'
+    -%}
+  {% endcapture %}
+      {%- render 'slideshow', slides: slides, slide_count: section.blocks.size, controls: controls, show_arrows: false, icon_style: 'arrow' -%}
+    </div>
+</div>
+
+{% schema %}
+{
+  "name": "Metaobject Cards Editor",
+   "blocks": [
+    { "type": "_slide" }
+  ],
+  "settings": [
+       {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom Class",
+    },
+  {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:settings.width",
+      "options": [
+        {
+          "value": "page-width",
+          "label": "t:options.page"
+        },
+        {
+          "value": "full-width",
+          "label": "t:options.full"
+        }
+      ],
+      "default": "page-width"
+    },
+        {
+      "type": "select",
+      "id": "section_style",
+      "label": "Section Style",
+      "options": [
+        {"value": "container-row", "label": "Row"},
+        {"value": "container-column", "label": "Column"}
+      ],
+      "default": "container-row"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "t:settings.gap",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "gap_mobile",
+      "label": "Gap mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:settings.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-start",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-end",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Metaobject Cards Editor"
+    }
+  ]
+}
+{% endschema %}

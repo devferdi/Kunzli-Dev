@@ -1,14 +1,28 @@
 .contact-form {
-        height: -webkit-fill-available;
+  height: -webkit-fill-available;
 }
 .contact-form__form {
-    height: 100%;
+  height: 100%;
+  align-items: center;
+  margin: 0 25%;
 }
 
-.contact-form__form-row {
-    margin-top: auto;
- }
+.contact-form__input-first {
+  margin-top: auto;
+}
 
- .submit-button {
-    margin-top: auto;
- }
+.contact-form__input {
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid #000;
+  outline: none;
+  padding-left: 0;
+  
+}
+
+.contact-form__input--textarea {
+    min-height: 0;
+}
+.submit-button {
+  margin-top: auto;
+}

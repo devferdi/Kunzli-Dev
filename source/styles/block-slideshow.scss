@@ -20,7 +20,9 @@
           color: #000;
           animation: none !important;
           padding: 0;
-          min-height: fit-content;
+          min-height: 10px;
+          height: 30px;
+
 
           .svg-wrapper {
             height: 30px;
@@ -36,5 +38,18 @@
   }
 }
 
+.square-slideshow {
+
+  slideshow-slide {
+    aspect-ratio: 1 / 1;
+  }
+
+}
+
 @media screen and (max-width: 749px) {
+
+slideshow-arrows.arrows_custom {
+  display: none;
+}
+
 }

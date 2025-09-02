@@ -52,7 +52,6 @@
       </div>
     {%- endif -%}
 
-    <div class="contact-form__form-row">
       <label
         class="visually-hidden"
         for="ContactForm-name"
@@ -62,7 +61,7 @@
       <input
         type="text"
         id="ContactForm-name"
-        class="contact-form__input"
+        class="contact-form__input contact-form__input-first"
         autocomplete="name"
         name="contact[name]"
         value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
@@ -92,24 +91,6 @@
         {% endif %}
         placeholder="{{ 'blocks.contact_form.email' | t }}"
       >
-    </div>
-
-    <label
-      class="visually-hidden"
-      for="ContactForm-phone"
-    >
-      {{- 'blocks.contact_form.phone' | t -}}
-    </label>
-    <input
-      type="tel"
-      id="ContactForm-phone"
-      class="contact-form__input"
-      autocomplete="tel"
-      name="contact[phone]"
-      pattern="[0-9\-]*"
-      value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
-      placeholder="{{ 'blocks.contact_form.phone' | t }}"
-    >
 
     <label
       class="visually-hidden"
@@ -118,7 +99,7 @@
       {{- 'blocks.contact_form.comment' | t -}}
     </label>
     <textarea
-      rows="10"
+      rows="1"
       id="ContactForm-body"
       class="contact-form__input contact-form__input--textarea"
       name="contact[body]"

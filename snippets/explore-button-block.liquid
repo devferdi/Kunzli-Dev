@@ -12,6 +12,12 @@
        {{ block.settings.style_variant }}
     "  
   >
+    {% render 'icon-or-image',
+        icon: block.settings.icon,
+        image_upload: block.settings.image_upload,
+        width: '18',
+        class_name: ''
+      %}
     <span class="button__text">{{ block.settings.label  }}</span>
     {% if icon %}
       <span class="button__icon">{{ icon }}</span>
